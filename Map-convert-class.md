@@ -28,4 +28,14 @@ points配列の一部追加/削除などには対応していません(常に全
 
 ## 変換のための事前計算実施
 wh, pointsを書き換えても、事前計算結果はリセットされますが自動で再計算開始はされません。  
+再計算の実施には、`updateTinAsync`メソッドを実行します。  
+本メソッドはtrue/falseの引数を1つ取り、変換計算を必ずstrictモードで行うか(true)、strictモードでエラー発生時にlooseモードに切り替えるか(false)を指定します。  
+また、メソッドの戻り値はPromiseのため、`then`で受けて非同期で処理結果を待機します。
 
+```
+tin.setPoints(points);
+
+tin.updateTinAsync(true).then(function() {
+    var illstXy = tin.transform(mapXy, true);
+});
+```
