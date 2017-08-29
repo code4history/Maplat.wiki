@@ -44,6 +44,8 @@ properties:
     type: # 地図の作成された年代など
       - "string"
       - "number"
+  url: # 地図タイルが別サーバなどにある際、"http://example.com/{z}/{x}/{y}.jpg"のような形で指定します。
+    type: "string" # MaplatEditorでは現状未対応です。
   gcps:
     type: "array" # 1つ1つが標準地図座標と古地図/絵地図座標のセット
     items:
