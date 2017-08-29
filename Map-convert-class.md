@@ -6,8 +6,25 @@ Maplatのマップ座標変換クラスについて説明します。
 ### 依存モジュール
 * [turf.js](http://turfjs.org/)
 * [mapshaper](http://mapshaper.org/)
+* [buffer.js](https://github.com/feross/buffer): mapshaperが依存
 
 AMD、CommonJS双方からの呼び出しに対応していますので、[require.js](http://requirejs.org/)経由でのブラウザサイド、Node.JSの双方で動きます。  
-mapshaperモジュールは
+ブラウザサイドでのStaticな呼び出し、及びCommonJSからのbrowserifyにも対応しているはずですが、テストがされていないのでrequire.jsでの利用を推奨いたします。
 
+## オブジェクト生成
+```
+var tin = new Tin({
+    wh: [width, height],
+    points: points
+});
+```
+whは古地図/絵地図画像のピクセル幅/高さ、pointsは対応点セットの配列です。  
+対応点セットの配列は、[Maplat標準データフォーマット](https://github.com/code4nara/Maplat/wiki/Map-data-format#%E6%A8%99%E6%BA%96%E3%83%87%E3%83%BC%E3%82%BF%E3%83%95%E3%82%A9%E3%83%BC%E3%83%9E%E3%83%83%E3%83%88)の`gcps`属性の値をそのまま読み込むことを想定しています。
+
+wh, pointsとも省略可能です。  
+省略した場合、`setWh` / `setPoints`メソッドで指定可能です。  
+また、wh/pointsが差し替えられるたびに変換のための事前計算結果がリセットされるので、何度でも書き換えてオブジェクトの再利用が可能です。  
+points配列の一部追加/削除などには対応していません(常に全件差し替えになります)。
+
+## 変換のための事前計算実施
 
