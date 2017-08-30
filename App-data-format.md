@@ -35,7 +35,53 @@ properties:
   default_zoom:
     type: "number" # 標準地図時のアプリケーションのデフォルトズームを設定します。
   sources:
-    type: "array" # アプリケーションで利用する地図の一覧です。ベース地図とオーバーレイ地図を最低1つずつ設定する必要があります。
+    type: "array" # アプリケーションで利用する地図の一覧です。ベース地図(base)とオーバーレイ地図(overlay or maplat)を最低1つずつ設定する必要があります。
+    items: 
+      anyOf:
+        - type: "string" # ベース地図のいくつかはショートカット文字列が定義されています。
+          enum: 
+            - "osm" # OpenStreetMap
+            - "gsi" # 地理院地図
+        - type: "object"
+          required:
+            - "mapID"
+          properties:
+            mapID:
+              type: "string" # 地図IDを指定します。
+            label:
+              type: "string" # 地図セレクタに表示する文字列を設定します。省略すると地図データ側のyear、title等が使われます。
+            maptype:
+              type: "string" # 地図の種類を指定します。省略するとmaplatとして扱われます。
+              enum:
+                - "base"
+                - "overlay" # TMSまたはWMTS仕様のオーバーレイ地図も扱えます。
+                - "maplat"
+            attr:
+              type: "string" # ビューア右下に表示される注記文字列、地図データ側での設定を上書きする他、地図データJSONの存在しないoverlay等に用います。
+            url:
+              type: "string" # 地図画像タイルのURLテンプレートを設定します。
   pois:
     type: "array" # POIピンの設定を行います。将来的には外部定義や地図側での定義なども行えるようにする予定です。
+    items:
+      type: "object"
+      required:
+        - "name"
+        - "lat"
+        - "lng"
+        - "desc"
+      properties:
+        name:
+          type: "string" # POIの名称です。
+        address: 
+          type: "string" # POIの所在地住所、アクセス方法などです。
+        lat: 
+          type: "number" # POIの緯度です。
+        lng: 
+          type: "number" # POIの経度です。
+        start:
+          type: "number" # POIの作られた年など、時代による表示のON/OFF用として想定された値ですが現状実装的には未使用です。
+        desc: 
+          type: "string" # POIの説明文です。
+        image:
+          type: "string" # 写真、説明図等、POIを代表する画像へのリンクURLを指定します。
 ```
