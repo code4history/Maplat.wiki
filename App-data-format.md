@@ -90,6 +90,6 @@ properties:
 * [サンプル](https://github.com/code4nara/Maplat/blob/master/apps/sample.json)
 
 ### 将来の拡張予定
-* `mapID`にURL等を指定し、同一サーバ上にない地図定義なども読み込めるようにする予定があります。
-* **i18n**対応のため、現状`type: "string"`で指定されている属性の構造が大きく変わる可能性があります。
-* POIの指定を外部ファイルで行えるようにしたり、地図データ側で行えるようにしたりする予定があります。
+* `mapID`にURL等を指定し、同一サーバ上にない地図定義なども読み込めるようにする予定があります。([Issue 115](https://github.com/code4nara/Maplat/issues/115))
+* **i18n**対応のため、現状`type: "string"`で指定されている属性の構造が大きく変わる可能性があります。([Issue 116](https://github.com/code4nara/Maplat/issues/116))
+* POIの指定を外部ファイルで行えるようにしたり([Issue 117](https://github.com/code4nara/Maplat/issues/117))、地図データ側で行えるようにしたりする予定があります。([Issue 118](https://github.com/code4nara/Maplat/issues/118))
