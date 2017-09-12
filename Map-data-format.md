@@ -62,8 +62,8 @@ properties:
 * [サンプル](https://github.com/code4nara/Maplat/blob/master/maps/morioka.json)
 
 ### 将来の拡張予定
-* **i18n**対応のため、現状`type: "string"`で指定されている属性の構造が大きく変わる可能性があります。
-* 現状アプリケーションデータ側で指定しているPOIの指定を、地図データ側でも行えるようにする予定があります。
+* **i18n**対応のため、現状`type: "string"`で指定されている属性の構造が大きく変わる可能性があります。([Issue 116](https://github.com/code4nara/Maplat/issues/116))
+* 現状アプリケーションデータ側で指定しているPOIの指定を、地図データ側でも行えるようにする予定があります。([Issue 118](https://github.com/code4nara/Maplat/issues/118))
 
 ## コンパイル済データフォーマット
 Maplatのコンパイル済データフォーマットです。  
