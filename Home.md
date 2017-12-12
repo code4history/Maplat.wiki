@@ -39,4 +39,4 @@ Documentation is undergoing.
 
 # Collaboration demo with Jizo project
 Code 4 NaraからUrban data challenge 2016に応募中のMaplatと[地蔵プロジェクト](https://github.com/code4nara/JizoProject/wiki)をコラボレーションさせたデモを作りました。
-* https://bit.ly/narajizomap
+* https://s.maplat.jp/r/narajizomap
