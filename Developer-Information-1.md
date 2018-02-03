@@ -61,3 +61,50 @@ define(['histmap', 'sprintf', 'i18n', 'i18nxhr', 'swiper', 'bootstrap'],
     ...
 ```
 と書かれているので、さらにhistmap、sprintf、i18n...といったJavaScriptファイルが芋づる式に読み込まれます。
+
+## JavaScriptファイルを改変後、maplat.jsにMinifyするには？
+
+Maplatのリポジトリをcloneした後、そのディレクトリの下で
+```
+npm install
+```
+を実行すると、gulpなどnodeの開発環境がインストールされます。  
+その後、
+```
+npm run build
+```
+を実行するとタスクが走り、修正されたapp.js等を組み込む形で、maplat.jsが生成されます。
+
+どのような処理が走っているかというと、まずpackage.jsonの中には
+```
+  "scripts": {
+    "build": "gulp build",
+    "server": "gulp server"
+  },
+```
+と書かれていますので、実際にはgulpが動いているのがわかります。  
+そこで、gulpfile.jsを見ていただくと、
+```
+gulp.task('build', ['create_example'], function() {
+    ...
+
+gulp.task('create_example', ['concat_promise'], function() {
+    ...
+
+gulp.task('concat_promise', ['build_withoutpromise'], function() {
+    ...
+
+gulp.task('build_withoutpromise', function() {
+    ...
+```
+gulp buildを実行すると、build_withoutpromise、concat_promise、create_example、buildの順で実行されることがわかります。  
+build_withoutpromiseでは、
+```
+r.js -o rjs_config.js
+```
+というコマンドを実行しています。  
+これは、rjs_config.jsファイルでの設定に従って、require.jsで読み込まれているJavaScript群をまとめて最適化、Minifyまでやってくれるrequire.jsのツールの実行です。  
+続いて、concat_promiseでは、aigle-es5.min.jsという、Internet Explorer向けのPromise機能のPolyfilをマージしています。  
+このJavaScriptファイルはr.jsコマンドではうまく一体化できないため、別途個別マージしています。  
+その後、create_example、buildではサンプルプログラムの作成機能、中間ファイルの削除などが実行され、buildが完了します。
+
