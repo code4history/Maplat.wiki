@@ -1,3 +1,7 @@
+## 0.1.5 (June 6, 2018)
+* Show Application Name on Splash Screen
+* Add ToolTips for controls
+
 ## 0.1.4 (June 4, 2018)
 * Favicon対応
 * ヘルプボタンの画像変更
