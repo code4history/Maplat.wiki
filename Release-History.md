@@ -1,3 +1,8 @@
+## 0.1.6 (June 14, 2018)
+* Add some Events to JavaScript Interface ('changeViewpoint','clickMap','outOfMap')
+* Add envelopLngLats setting to TMS/WMTS data source
+* Fix Bug: Suppress flushing when user tap the map in Android mobile interface
+
 ## 0.1.5 (June 6, 2018)
 * Show Application Name on Splash Screen
 * Add ToolTips for controls
