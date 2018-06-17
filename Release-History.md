@@ -1,3 +1,7 @@
+## 0.1.7 (June 14, 2018)
+* Add some modifications for preparing Maplat Editor 0.1.2
+* Fix Bug: #127 Fix swiper.onClick don't move in Chrome on Old Android OS (Android Lollipop - Marshmallow)
+
 ## 0.1.6 (June 14, 2018)
 * Add some Events to JavaScript Interface ('changeViewpoint','clickMap','outOfMap')
 * Add envelopLngLats setting to TMS/WMTS data source
