@@ -1,3 +1,7 @@
+## 0.1.8 (July 4, 2018)
+* Fix Bug: #131 Fix tile loading is stopped if number of error tiles exceed more than 16.
+* Using custom OpenLayers 5: Reduce the size of maplat.js from 2MB to 1.2MB
+
 ## 0.1.7 (June 14, 2018)
 * Add some modifications for preparing Maplat Editor 0.1.2
 * Fix Bug: #127 Fix swiper.onClick don't move in Chrome on Old Android OS (Android Lollipop - Marshmallow)
