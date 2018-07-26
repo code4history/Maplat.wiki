@@ -1,3 +1,6 @@
+## 0.2.0 (July 26, 2018)
+* Divided into 2 versions: API only version (maplat_core.js, maplat_core.css), UI included version (maplat.js, maplat.css)
+
 ## 0.1.8 (July 4, 2018)
 * Fix Bug: #131 Fix tile loading is stopped if number of error tiles exceed more than 16.
 * Using custom OpenLayers 5: Reduce the size of maplat.js from 2MB to 1.2MB
