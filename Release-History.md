@@ -1,3 +1,6 @@
+## 0.2.1 (July 28, 2018)
+* Mobile interfaces are now provided as library project(Android:aar project, iOS:Framewark project).
+
 ## 0.2.0 (July 26, 2018)
 * Divided into 2 versions: API only version (maplat_core.js, maplat_core.css), UI included version (maplat.js, maplat.css)
 
