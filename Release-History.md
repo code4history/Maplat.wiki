@@ -1,3 +1,6 @@
+## Release 0.2.2 (July 30, 2018)
+* Add new methods currentMapInfo and mapInfo to JavaScript/iOS/Android interfaces.
+
 ## 0.2.1 (July 28, 2018)
 * Mobile interfaces are now provided as library project(Android:aar project, iOS:Framewark project).
 
