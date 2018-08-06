@@ -1,3 +1,6 @@
+## 0.2.5 (Aug 7, 2018)
+* Enable PWA install, precache some resources and indexedDB map tile cache
+
 ## 0.2.2 (July 30, 2018)
 * Add new methods currentMapInfo and mapInfo to JavaScript/iOS/Android interfaces.
 
