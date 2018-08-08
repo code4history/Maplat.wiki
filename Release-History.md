@@ -1,3 +1,7 @@
+## 0.2.6 (Aug 9, 2018)
+* Enable restoring condition on iOS PWA when app is re-launching after background
+* Security Update for lodash
+
 ## 0.2.5 (Aug 7, 2018)
 * Enable PWA install, precache some resources and indexedDB map tile cache
 
