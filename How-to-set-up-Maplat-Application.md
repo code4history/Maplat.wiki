@@ -69,3 +69,56 @@ zipファイルなので解凍してください。
 次項で、apps/sample.jsonの設定方法概略を説明します。
 
 ## 4. apps/sample.jsonの設定方法
+apps/sample.jsonの中身は以下のようになっています。
+```
+{
+    "app_name" : {
+        "ja" : "盛岡市古地図アプリ",
+        "en" : "Historical Map Application of Morioka"
+    },
+    "lang" : "ja",
+    "fake_gps" : true,
+    "fake_center" : {
+        "ja" : "盛岡市",
+        "en" : "Morioka"
+    },
+    "fake_radius" : 10,
+    "home_position" : [141.149989,39.699952],
+    "default_zoom" : 17,
+    "sources" : [
+        {
+            "mapID"     : "morioka_ndl"
+        },
+        {
+            "mapID"     : "morioka"
+        },
+        "gsi",
+        "osm"
+    ], 
+    "pois" :[
+        {
+            "name" : {
+                "ja" : "盛岡城",
+                "en" : "Morioka Castle"
+            },
+            "address" : "岩手県盛岡市内丸1-37",
+            "lat" : 39.69994722,
+            "lng" : 141.1501111,
+            "start" : 1598,
+            "desc" : "南部（盛岡）藩南部氏の居城である。西部を流れる北上川と南東部を流れる中津川の合流地、現在の盛岡市中心部にあった花崗岩丘陵に築城された連郭式平山城。",
+            "image" : "moriokajo.jpg"
+        },
+        ... 以下、POIの設定が続く ...
+    ]
+}
+```
+この内容を自分のアプリの内容に合わせて変更する事で、アプリを定義できます。  
+sample.jsonの定義は[こちらのページ](https://github.com/code4nara/Maplat/wiki/App-data-format)を確認してください。  
+主に変えるべきところは、
+
+* "app_name" - アプリの名称
+* "home_position" - アプリのスタート時の中心経緯度
+* "sources" - アプリで使う地図IDのリスト、"gsi"と"osm"は抜かない事。"gsi"と"osm"はショートカット定義されているので文字列でよいが、その他の地図は`{ "mapID": "地図ID" }` の形で加えてやる事。
+* "pois" - 表示するPOIの定義。POIはなくてもよいが、省略はできないのでゼロの場合も`"pois": []`として残して置く事。POIの定義で"image"に画像ファイル名を設定した場合は、その画像をimgフォルダ下に配置する事。
+
+になります。
