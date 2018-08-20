@@ -7,6 +7,9 @@ Maplatのアプリケーションデータフォーマットについて記載�
 サンプル動作用html([release.html](https://github.com/code4nara/Maplat/blob/master/release.html)、[debug.html](https://github.com/code4nara/Maplat/blob/master/debug.html))では、クエリストリングに`appid=[アプリケーションID]`を指定することで呼び出すことができます。
 
 ### データスキーマ
+下記のデータスキーマは基本`http://json-schema.org/draft-04/schema#`に準じますが、特殊なデータタイプとして`"locales"`を含んでいます。  
+これでスキーマ定義されたデータは、`{"ja": "日本語", "en": "English"}`のような形で多言語化対応データ定義をすることができます。  
+多言語化データ定義は"ja", "en"だけでなく他言語にも対応していますが、ユーザインタフェースの方が"ja", "en"にしかまだ対応していないため、実質２言語のみの対応になります。
 ```maplat_application-schema.yml
 ---
 $schema: "http://json-schema.org/draft-04/schema#"
@@ -18,12 +21,16 @@ required: # 必須のプロパティを定義
   - "default_zoom"
   - "sources"
 properties:
-  app_name:
-    type: "string" # アプリケーションタイトル。サンプル動作用htmlではhtml/head/titleに設定されます。
+  app_name: # アプリケーションタイトル。サンプル動作用htmlではhtml/head/titleに設定されます。
+    oneOf:
+      - type: "string" 
+      - type: "locales"
   fake_gps:
     type: "boolean" # アプリ動作テスト用の、擬似GPS機能をオンにするかどうかを設定します。デフォルトはfalse。
-  fake_center:
-    type: "string" # 擬似GPS機能動作時の中心箇所の名称を指定します。（中心箇所の経緯度自体はhome_positionで指定します）
+  fake_center: # 擬似GPS機能動作時の中心箇所の名称を指定します。（中心箇所の経緯度自体はhome_positionで指定します）
+    oneOf:
+      - type: "string" 
+      - type: "locales"
   fake_radius:
     type: "number" # 擬似GPS機能動作時のGPS誤差円の半径をmで指定します。
   home_position:
@@ -48,16 +55,20 @@ properties:
           properties:
             mapID:
               type: "string" # 地図IDを指定します。
-            label:
-              type: "string" # 地図セレクタに表示する文字列を設定します。省略すると地図データ側のyear、title等が使われます。
+            label: # 地図セレクタに表示する文字列を設定します。省略すると地図データ側のyear、title等が使われます。
+              oneOf:
+                - type: "string" 
+                - type: "locales"
             maptype:
               type: "string" # 地図の種類を指定します。省略するとmaplatとして扱われます。
               enum:
                 - "base"
                 - "overlay" # TMSまたはWMTS仕様のオーバーレイ地図も扱えます。
                 - "maplat"
-            attr:
-              type: "string" # ビューア右下に表示される注記文字列、地図データ側での設定を上書きする他、地図データJSONの存在しないoverlay等に用います。
+            attr: # ビューア右下に表示される注記文字列、地図データ側での設定を上書きする他、地図データJSONの存在しないoverlay等に用います。
+              oneOf:
+                - type: "string" 
+                - type: "locales" 
             url:
               type: "string" # 地図画像タイルのURLテンプレートを設定します。
   pois:
@@ -70,18 +81,24 @@ properties:
         - "lng"
         - "desc"
       properties:
-        name:
-          type: "string" # POIの名称です。
-        address: 
-          type: "string" # POIの所在地住所、アクセス方法などです。
+        name: # POIの名称です。
+          oneOf:
+            - type: "string" 
+            - type: "locales"  
+        address: # POIの所在地住所、アクセス方法などです。
+          oneOf:
+            - type: "string" 
+            - type: "locales" 
         lat: 
           type: "number" # POIの緯度です。
         lng: 
           type: "number" # POIの経度です。
         start:
           type: "number" # POIの作られた年など、時代による表示のON/OFF用として想定された値ですが現状実装的には未使用です。
-        desc: 
-          type: "string" # POIの説明文です。
+        desc: # POIの説明文です。
+          oneOf:
+            - type: "string" 
+            - type: "locales"
         image:
           type: "string" # 写真、説明図等、POIを代表する画像へのリンクURLを指定します。
 ```
