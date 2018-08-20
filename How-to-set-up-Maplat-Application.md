@@ -34,3 +34,18 @@ zipファイルなので解凍してください。
 └tmbs
    └いくつかの地図選択UI用サムネイルファイル
 ```
+これらのうち、変更する必要のないファイル/フォルダは以下の通りです。
+* distフォルダ
+* fontsフォルダ
+* index.html (ただし、apps/sample.jsonの名前を変えたいなどカスタマイズする際は内容変更要)
+* localesフォルダ
+* partsフォルダ
+* tmbs/gsi_menu.jpg
+* tmbs/osm_menu.jpg
+内容を修正しないといけないファイルは以下の通りです。
+* apps/sample.json
+中身のファイルを差し替えないといけないフォルダは以下の通りです。
+* imgフォルダ (apps/sample.jsonの中で定義したPOIで画像を使う場合、その画像をこのフォルダ下に置きます)
+* mapsフォルダ (MaplatEditorで作成したcompiledフォルダ下の地図定義jsonファイルを配置します。)
+* tilesフォルダ (MaplatEditorで作成したtilesフォルダ下の地図タイルフォルダを配置します。)
+* tmbsフォルダ (地図選択UIでのサムネイルを、ファイル名を地図ID_menu.jpgとして配置します。MaplatEditorでは自動生成しないので、手作業で長辺52pxの画像を作ります。)
