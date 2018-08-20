@@ -56,6 +56,8 @@ zipファイルなので解凍してください。
 * tilesフォルダ (MaplatEditorで作成したtilesフォルダ下の地図タイルフォルダを配置します。)
 * tmbsフォルダ (地図選択UIでのサムネイルを、ファイル名を地図ID_menu.jpgとして配置します。MaplatEditorでは自動生成しないので、手作業で長辺52pxの画像を作ります。)
 
+## 3. MaplatEditor地図作成後、Maplatアプリ公開までに行うべきこと
+
 つまり基本的には、MaplatEditorで地図を編集後の作業は以下の通りになります。
 
 * サンプルのmapsフォルダの中のjsonファイルを削除し、MaplatEditorの生成したcompiledフォルダ下のjsonファイルのうち、組み込みたい地図IDのjsonファイルを配置する。
@@ -66,4 +68,4 @@ zipファイルなので解凍してください。
 
 次項で、apps/sample.jsonの設定方法概略を説明します。
 
-## 3. apps/sample.jsonの設定方法
+## 4. apps/sample.jsonの設定方法
