@@ -168,4 +168,16 @@ index.htmlの中に以下のような記述の部分がありますが、
     };
 ```
 
-クエリ指定しなくとも指定動作します。
+クエリ指定しなくとも指定と同じ動作をします。
+
+## 6. sample.jsonのその他の設定サンプル
+
+アプリ設定のsample.jsonに設定できる項目にはその他にも様々な設定があります。  
+例として、
+
+* TMS/WMTSで定義された古地図の導入 (ベースマップ、オーバーレイ双方として導入可能)
+* POIとして他のWebサイト（Wikipedia等）を表示
+
+等の様々な機能があります。
+
+アプリ設定ファイルのサンプルとして、[ぷらっと館林の設定ファイル](https://github.com/code4nara/Maplat/blob/gh-pages/apps/tatebayashi.json)、[ぷらっと奈良の設定ファイル](https://github.com/code4nara/Maplat/blob/gh-pages/apps/nara.json)、[ぷらっと会津若松の設定ファイル](https://github.com/code4nara/Maplat/blob/gh-pages/apps/aizu.json)等があるので、これらを参考に試してみてください。
