@@ -1,3 +1,7 @@
+## 0.2.7 (Aug 28, 2018)
+* Enable map state reflecting to URL
+* Enable share application/viewing state to Twitter/facebook
+
 ## 0.2.6 (Aug 9, 2018)
 * Enable restoring condition on iOS PWA when app is re-launching after background
 * Security Update for lodash
