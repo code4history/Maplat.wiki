@@ -1,3 +1,8 @@
+## 0.2.8 (Aug 29, 2018)
+* Improve UI design of Share button / Splash screen
+* Set expire for map tile caching
+* Fix security issues caused by node libraries
+
 ## 0.2.7 (Aug 28, 2018)
 * Enable map state reflecting to URL
 * Enable share application/viewing state to Twitter/facebook
