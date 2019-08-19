@@ -1,5 +1,5 @@
-![Maplat Logo](https://code4nara.github.io/Maplat/page_imgs/maplat.png)
-![Maplat Catch Phrase](https://code4nara.github.io/Maplat/page_imgs/bijective.png)
+![Maplat Logo](https://code4history.github.io/Maplat/page_imgs/maplat.png)
+![Maplat Catch Phrase](https://code4history.github.io/Maplat/page_imgs/bijective.png)
 
 Maplat is the cool Historical Map/Illustrated Map Viewer.  
 It can transform each map coordinates with nonlinear but bijective projection and makes possible that the maps can collaborate with GPS/accurate maps, without distorting original maps.  
@@ -68,6 +68,6 @@ Thank you to all our backers! 🙏 [[Become a backer](https://opencollective.com
 
 
 ## Sponsors
-Maplat is supported by <img src="https://code4nara.github.io/Maplat/img/jetbrains-variant-4.png" width="150">
+Maplat is supported by <img src="https://code4history.github.io/Maplat/img/jetbrains-variant-4.png" width="150">
 
 Support this project by becoming a sponsor. Your logo will show up here with a link to your website. [[Become a sponsor](https://opencollective.com/maplat#sponsor)]
