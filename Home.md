@@ -1,90 +1,64 @@
 ![Maplat Logo](https://code4history.github.io/Maplat/page_imgs/maplat.png)
 
-# 新聞記事を見て来られた方へ
-見てみたい内容で以下の遷移先へどうぞ！
-* 奈良の古地図アプリを見てみたい方は、[ぷらっと奈良](https://s.maplat.jp/r/naramap/)へ
-* Maplat技術の特徴を知りたい方は、[技術紹介pdf](https://code4history.github.io/maplat_flyer_ja.pdf)へ
-* Maplatライブラリの使い方を知りたい方は、[Qiitaの記事群](https://qiita.com/tags/maplat)へ
-* 開発元であるCode for Historyの活動を知りたい方は、[Code for Historyのページ](https://code4history.github.io/index_ja.html)へ
+# Maplat Wiki
 
-Maplat is the cool Historical Map/Illustrated Map Viewer.  
-It can transform each map coordinates with nonlinear but homeomorphic projection and makes possible that the maps can collaborate with GPS/accurate maps, without distorting original maps.  
-Data editor of this solution is provided as another project, [MaplatEditor](https://github.com/code4history/MaplatEditor/).  
-This project won Grand Prize / Educational Effectiveness Prize / Visitors Selection Prize on Geo-Activity Contest 2018 held by Ministry of Land, Infrastructure, Transport and Tourism.
+Welcome to the Maplat Wiki. This is the long-form reading area for the project —
+tutorials, concept articles, FAQ, and gallery live here.
 
-Maplatは古地図/絵地図を歪める事なくGPSや正確な地図と連携させられるオープンソースプラットフォームです。  
-他のソリューションにない特徴として、各地図の座標変換において非線形かつ同相な投影変換が定義可能という点が挙げられます。  
-このプロジェクトは国土交通省主催の2018年ジオアクティビティコンテストにおいて、最優秀賞、教育効果賞、来場者賞をいただきました。
+Maplat is a Historical Map / Illustrated Map Viewer that can transform each
+map's coordinates with a nonlinear but homeomorphic projection, letting
+historical maps collaborate with GPS and accurate modern maps **without
+distorting the original images**. It was selected for ICC Tokyo 2019 and
+presented at FOSS4G Tokyo 2017, and won the Grand Prize / Educational
+Effectiveness Prize / Visitors Selection Prize at the 2018 Geo-Activity Contest
+held by Japan's Ministry of Land, Infrastructure, Transport and Tourism.
 
-# Introduction slide (In English, ICC Tokyo 2019)
-<a href="https://www.slideshare.net/kokogiko/maplat-historical-map-viewer-technology-that-guarantees-nonlinear-bijective-conversion-without-distortion">![Introduction of Maplat](https://code4history.github.io/Maplat/page_imgs/maplat_slide.png)</a>
+For the latest install steps, version info, badges, and license, please see the
+[README](../blob/master/README.md) first. This Wiki holds the
+**release-independent** material that grows between releases (ADR-0012).
 
-# <a href="https://www.slideshare.net/kokogiko/maplat-historical-viewer-technology-that-guarantees-nonlinear-bijective-conversion-without-distortion">ICC Tokyo 2019 paper</a>
+## Wiki Index
 
-# Introduction slide (In Japanese, FOSS4G Tokyo 2017)
-<a href="https://www.slideshare.net/kokogiko/maplat">![Introduction of Maplat](https://code4history.github.io/Maplat/page_imgs/maplat_slide.png)</a>
+- **[Home](Home)** — this page
+- **[Tutorials](Tutorials)** — step-by-step guides
+- **[Concepts](Concepts)** — background, theory (TIN, homeomorphic transform, GPS integration)
+- **[API Reference](API-Reference)** — concepts and usage patterns for the MaplatUi API
+- **[FAQ](FAQ)** — frequently asked questions
+- **[Gallery](Gallery)** — case studies, screenshots, historical demos
 
-# Data Editor
-Please use [MaplatEditor](https://github.com/code4history/MaplatEditor/) for data creation.
+**[日本語版はこちら / Read this page in Japanese](Home.ja)**
 
-データの作成には[MaplatEditor](https://github.com/code4history/MaplatEditor/)を利用してください。
+> **Looking for install / version info?** See the [README](../blob/master/README.md).
 
-# Latest result
-Latest result is shown below:
-* https://s.maplat.jp/r/naramap/ (Maplat Nara)
-* https://s.maplat.jp/r/aizumap/ (Maplat Aizuwakamatsu)
-* https://s.maplat.jp/r/iwakimap/ (Maplat Iwaki)
-* https://s.maplat.jp/r/tatebayashimap/ (Maplat Tatebayashi)
-* https://s.maplat.jp/r/chuokumap/ (Maplat Tokyo Chuo-ku)
-* https://s.maplat.jp/r/uedamap/ (Ueda city)
-* https://s.maplat.jp/r/moriokamap/ (Morioka city)
-* https://s.maplat.jp/r/sabaemap/ (Sabae city)
-* https://s.maplat.jp/r/nobeokamap/ (Nobeoka city)
+## Related Repositories
 
-Documentation is undergoing.
+Maplat is part of the Maplat ecosystem by
+[Code for History](https://github.com/code4history).
 
-最新の成果物は以下で確認できます。
-* https://s.maplat.jp/r/naramap/ (ぷらっと奈良)
-* https://s.maplat.jp/r/aizumap/ (ぷらっと会津若松)
-* https://s.maplat.jp/r/iwakimap/ (ぷらっといわき)
-* https://s.maplat.jp/r/tatebayashimap/ (ぷらっと館林)
-* https://s.maplat.jp/r/chuokumap/ (ぷらっと東京中央区)
-* https://s.maplat.jp/r/uedamap/ (上田市版)
-* https://s.maplat.jp/r/moriokamap/ (盛岡市版)
-* https://s.maplat.jp/r/sabaemap/ (鯖江市版)
-* https://s.maplat.jp/r/nobeokamap/ (延岡市版)
+Sister repositories:
 
-成果物を他人がコンテンツ作れる形でまとめられていないですが、おいおい整理します。
+| Repository | Description |
+|---|---|
+| [MaplatCore](https://github.com/code4history/MaplatCore) | Core logic (coordinate transform, tile handling) |
+| [MaplatTin](https://github.com/code4history/MaplatTin) | TIN-based bijective coordinate transform library (`@maplat/tin`) |
+| [MaplatTransform](https://github.com/code4history/MaplatTransform) | Preprocessing transform tools |
+| [MaplatEditor](https://github.com/code4history/MaplatEditor) | Desktop data editor for creating Maplat map and app data |
 
-# Collaboration demo with Jizo project
-Code 4 NaraからUrban data challenge 2016に応募中のMaplatと[地蔵プロジェクト](https://github.com/code4nara/JizoProject/wiki)をコラボレーションさせたデモを作りました。
-* https://s.maplat.jp/r/narajizomap/
-
-## Contributors
-
-This project exists thanks to all the people who contribute. <!--[[Contribute](CONTRIBUTING.md)].-->
-<a href="https://github.com/code4nara/Maplat/graphs/contributors"><img src="https://opencollective.com/maplat/contributors.svg?width=890&button=false" /></a>
-
-
-## Backers
-
-Thank you to all our backers! 🙏 [[Become a backer](https://opencollective.com/maplat#backer)]
-
-<a href="https://opencollective.com/maplat#backers" target="_blank"><img src="https://opencollective.com/maplat/backers.svg?width=890"></a>
-
+> **Ecosystem Map**: currently not published externally. See the README
+> §Related section for the full picture. Product site:
+> [maplat.jp](https://www.maplat.jp/en/) · Corporate:
+> [Nayuta, Inc.](https://www.nayuta-inc.co.jp/en/)
 
 ## Sponsors
-Maplat is supported by 
-<a href="https://www.jetbrains.com/" target="_blank"><img src="https://code4history.github.io/Maplat/img/jetbrains-variant-4.png" width="150"></a>
-<a href="https://www.locazing.com/" target="_blank"><img src="https://code4history.github.io/Maplat/img/locazing.png" width="150"></a>
-<a href="https://www.thedesignium.com/" target="_blank"><img src="https://code4history.github.io/Maplat/img/logo_TheDesignium.png" width="150"></a>
-<a href="https://www.browserstack.com/" target="_blank"><img src="https://code4history.github.io/Maplat/img/browserstack-logo-600x315.png" width="150"></a>
-<a href="https://zender.co.jp/" target="_blank"><img src="https://code4history.github.io/Maplat/img/Zender_logo_y_color.png" width="150"></a>
-<a href="https://www.webimpact.co.jp/" target="_blank"><img src="https://code4history.github.io/Maplat/img/webimpact.jpg" width="150"></a>
 
-Support this project by becoming a sponsor. Your logo will show up here with a link to your website. [[Become a sponsor](https://opencollective.com/maplat#sponsor)]
+Maplat is supported by:
 
+- [JetBrains](https://www.jetbrains.com/)
+- [Locazing](https://www.locazing.com/)
+- [TheDesignium](https://www.thedesignium.com/)
+- [BrowserStack](https://www.browserstack.com/)
+- [Zender](https://zender.co.jp/)
+- [Webimpact](https://www.webimpact.co.jp/)
 
-
-
-
+See the [README](../blob/master/README.md) for the up-to-date sponsor list and
+how to become a sponsor or backer.
