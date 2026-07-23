@@ -1,7 +1,7 @@
 Maplatのマップ座標変換クラスについて説明します。  
 
 ## 変換クラス
-[js/tin.js](https://github.com/code4nara/Maplat/blob/master/js/tin.js)が座標変換クラスです。
+[js/tin.js](https://github.com/code4history/Maplat/blob/master/js/tin.js)が座標変換クラスです。
 
 ### 依存モジュール
 * [turf.js](http://turfjs.org/)
@@ -19,7 +19,7 @@ var tin = new Tin({
 });
 ```
 whは古地図/絵地図画像のピクセル幅/高さ、pointsは対応点セットの配列です。  
-対応点セットの配列は、[Maplat標準データフォーマット](https://github.com/code4nara/Maplat/wiki/Map-data-format#%E6%A8%99%E6%BA%96%E3%83%87%E3%83%BC%E3%82%BF%E3%83%95%E3%82%A9%E3%83%BC%E3%83%9E%E3%83%83%E3%83%88)の`gcps`属性の値をそのまま読み込むことを想定しています。
+対応点セットの配列は、[Maplat標準データフォーマット](https://github.com/code4history/Maplat/wiki/Map-data-format#%E6%A8%99%E6%BA%96%E3%83%87%E3%83%BC%E3%82%BF%E3%83%95%E3%82%A9%E3%83%BC%E3%83%9E%E3%83%83%E3%83%88)の`gcps`属性の値をそのまま読み込むことを想定しています。
 
 wh, pointsとも省略可能です。  
 省略した場合、`setWh` / `setPoints`メソッドで指定可能です。  
@@ -58,7 +58,7 @@ Maplatは古地図/絵地図座標の変換において、双方向全単射変�
 
 ### getCompiled
 `getCompiled`は、オブジェクトからコンパイル済みのデータを取得します。  
-Maplatの標準データフォーマットのJSONから、`gcps`属性を削除し、代わりに本メソッドからの戻り値を`compiled`属性として加えてやったものが、Maplatの[コンパイル済データフォーマット](https://github.com/code4nara/Maplat/wiki/Map-data-format#%E3%82%B3%E3%83%B3%E3%83%91%E3%82%A4%E3%83%AB%E6%B8%88%E3%83%87%E3%83%BC%E3%82%BF%E3%83%95%E3%82%A9%E3%83%BC%E3%83%9E%E3%83%83%E3%83%88)になります。
+Maplatの標準データフォーマットのJSONから、`gcps`属性を削除し、代わりに本メソッドからの戻り値を`compiled`属性として加えてやったものが、Maplatの[コンパイル済データフォーマット](https://github.com/code4history/Maplat/wiki/Map-data-format#%E3%82%B3%E3%83%B3%E3%83%91%E3%82%A4%E3%83%AB%E6%B8%88%E3%83%87%E3%83%BC%E3%82%BF%E3%83%95%E3%82%A9%E3%83%BC%E3%83%9E%E3%83%83%E3%83%88)になります。
 
 ### setCompiled
 `getCompiled`の逆で、コンパイル済みのデータを直接セットします。  

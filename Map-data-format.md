@@ -59,18 +59,18 @@ properties:
 ```
 
 ### データサンプル
-* [サンプル](https://github.com/code4nara/Maplat/blob/master/maps/morioka.json)
+* [サンプル](https://github.com/code4history/Maplat/blob/master/maps/morioka.json)
 
 ### 将来の拡張予定
-* **i18n**対応のため、現状`type: "string"`で指定されている属性の構造が大きく変わる可能性があります。([Issue 116](https://github.com/code4nara/Maplat/issues/116))
-* 現状アプリケーションデータ側で指定しているPOIの指定を、地図データ側でも行えるようにする予定があります。([Issue 118](https://github.com/code4nara/Maplat/issues/118))
+* **i18n**対応のため、現状`type: "string"`で指定されている属性の構造が大きく変わる可能性があります。([Issue 116](https://github.com/code4history/Maplat/issues/116))
+* 現状アプリケーションデータ側で指定しているPOIの指定を、地図データ側でも行えるようにする予定があります。([Issue 118](https://github.com/code4history/Maplat/issues/118))
 
 ## コンパイル済データフォーマット
 Maplatのコンパイル済データフォーマットです。  
 標準データフォーマットから、Maplatの変換処理に必要な変換計算などを事前に完了したフォーマットです。
 
 ### 作成方法
-[MaplatEditor](https://github.com/code4nara/MaplatEditor/wiki)にて、「コンパイル済みフォーマット」にチェックを入れてデータセーブした場合、このフォーマットで記録されます（情報の損失なく相互運用可能なので、MaplatEditorで再度「コンパイル済みフォーマット」のチェックを外してセーブすると、標準フォーマットに戻せます)。
+[MaplatEditor](https://github.com/code4history/MaplatEditor/wiki)にて、「コンパイル済みフォーマット」にチェックを入れてデータセーブした場合、このフォーマットで記録されます（情報の損失なく相互運用可能なので、MaplatEditorで再度「コンパイル済みフォーマット」のチェックを外してセーブすると、標準フォーマットに戻せます)。
 
 ### データスキーマ
 標準データフォーマットと比較して、`gcps`属性がなくなり、代わりに`compiled`属性の下にコンパイル済のデータ構造が入ります。  
@@ -78,7 +78,7 @@ Maplatのコンパイル済データフォーマットです。
 将来的に公開する可能性はあります。
 
 ### データサンプル
-* [サンプル](https://raw.githubusercontent.com/code4nara/Maplat/gh-pages/maps/aizu-boshin-wakamatsujo-meisaizu.json)
+* [サンプル](https://raw.githubusercontent.com/code4history/Maplat/gh-pages/maps/aizu-boshin-wakamatsujo-meisaizu.json)
 
 ### データフォーマットの選択方法
 相互運用可能なため、個々の地図で最適なフォーマットを選んでください。  

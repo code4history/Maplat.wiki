@@ -1,11 +1,11 @@
 本ページでは、Maplatのアプリをセットアップする方法を記述します。  
-このドキュメントは[Maplat](https://github.com/code4nara/Maplat/wiki)のバージョン0.2.6、および[MaplatEditor](https://github.com/code4nara/MaplatEditor/wiki)のバージョン0.1.1を元に記述しています。  
-それ以降のバージョンの場合、ドキュメントの更新が追いついておらず細かな差異が存在する可能性がありますので、うまく動かない場合は[Issuesページ](https://github.com/code4nara/Maplat/issues)にてお問い合わせください。  
+このドキュメントは[Maplat](https://github.com/code4history/Maplat/wiki)のバージョン0.2.6、および[MaplatEditor](https://github.com/code4history/MaplatEditor/wiki)のバージョン0.1.1を元に記述しています。  
+それ以降のバージョンの場合、ドキュメントの更新が追いついておらず細かな差異が存在する可能性がありますので、うまく動かない場合は[Issuesページ](https://github.com/code4history/Maplat/issues)にてお問い合わせください。  
 また、MaplatEditorでの地図定義作業については理解されているもの、および地図はマッピング済みとの前提で説明いたします。
 
 ## 1. Maplatのサンプルパッケージをダウンロードする
 まず、Maplatのサンプルパッケージをダウンロードしてください。  
-ダウンロードは[こちらのリンク](https://github.com/code4nara/Maplat/raw/master/example.zip)から行うことができます。  
+ダウンロードは[こちらのリンク](https://github.com/code4history/Maplat/raw/master/example.zip)から行うことができます。  
 zipファイルなので解凍してください。  
 その解凍内容をWebサーバ上に配置し、index.htmlにアクセスするだけで、盛岡の古地図2枚を含んだサンプルMaplatが動作します。  
 （残念ながら、モダンブラウザのファイルアクセスセキュリティ設定の関係上、Maplatはローカルフォルダからの実行はできません。必ずWebサーバに配置してください。）  
@@ -113,7 +113,7 @@ apps/sample.jsonの中身は以下のようになっています。
 }
 ```
 この内容を自分のアプリの内容に合わせて変更する事で、アプリを定義できます。  
-sample.jsonの定義は[こちらのページ](https://github.com/code4nara/Maplat/wiki/App-data-format)を確認してください。  
+sample.jsonの定義は[こちらのページ](https://github.com/code4history/Maplat/wiki/App-data-format)を確認してください。  
 主に変えるべきところは、
 
 * "app_name" - アプリの名称
@@ -180,4 +180,4 @@ index.htmlの中に以下のような記述の部分がありますが、
 
 等の様々な機能があります。
 
-アプリ設定ファイルのサンプルとして、[ぷらっと館林の設定ファイル](https://github.com/code4nara/Maplat/blob/gh-pages/apps/tatebayashi.json)、[ぷらっと奈良の設定ファイル](https://github.com/code4nara/Maplat/blob/gh-pages/apps/nara.json)、[ぷらっと会津若松の設定ファイル](https://github.com/code4nara/Maplat/blob/gh-pages/apps/aizu.json)等があるので、これらを参考に試してみてください。
+アプリ設定ファイルのサンプルとして、[ぷらっと館林の設定ファイル](https://github.com/code4history/Maplat/blob/gh-pages/apps/tatebayashi.json)、[ぷらっと奈良の設定ファイル](https://github.com/code4history/Maplat/blob/gh-pages/apps/nara.json)、[ぷらっと会津若松の設定ファイル](https://github.com/code4history/Maplat/blob/gh-pages/apps/aizu.json)等があるので、これらを参考に試してみてください。

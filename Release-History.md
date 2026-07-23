@@ -1,4 +1,4 @@
-Please see [Releases](https://github.com/code4nara/Maplat/releases) page to see the history after 0.2.9
+Please see [Releases](https://github.com/code4history/Maplat/releases) page to see the history after 0.2.9
 
 ## 0.2.8 (Aug 29, 2018)
 * Improve UI design of Share button / Splash screen

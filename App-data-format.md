@@ -4,7 +4,7 @@ Maplatのアプリケーションデータフォーマットについて記載�
 複数の地図データなどを集めて、地図切り替え可能なアプリケーションとして定義するためのjsonファイルです。  
 アプリケーションデータはMaplatのルートフォルダ下に"apps"フォルダを作成し、その下に置かれます。  
 ファイル名は "アプリケーションID(一意なもの)".jsonです。  
-サンプル動作用html([release.html](https://github.com/code4nara/Maplat/blob/master/release.html)、[debug.html](https://github.com/code4nara/Maplat/blob/master/debug.html))では、クエリストリングに`appid=[アプリケーションID]`を指定することで呼び出すことができます。
+サンプル動作用html([release.html](https://github.com/code4history/Maplat/blob/master/release.html)、[debug.html](https://github.com/code4history/Maplat/blob/master/debug.html))では、クエリストリングに`appid=[アプリケーションID]`を指定することで呼び出すことができます。
 
 ### データスキーマ
 下記のデータスキーマは基本`http://json-schema.org/draft-04/schema#`に準じますが、特殊なデータタイプとして`"locales"`を含んでいます。  
@@ -104,8 +104,8 @@ properties:
 ```
 
 ### データサンプル
-* [サンプル](https://github.com/code4nara/Maplat/blob/master/apps/sample.json)
+* [サンプル](https://github.com/code4history/Maplat/blob/master/apps/sample.json)
 
 ### 将来の拡張予定
-* `mapID`にURL等を指定し、同一サーバ上にない地図定義なども読み込めるようにする予定があります。([Issue 115](https://github.com/code4nara/Maplat/issues/115))
-* POIの指定を外部ファイルで行えるようにしたりする予定があります。([Issue 117](https://github.com/code4nara/Maplat/issues/117))
+* `mapID`にURL等を指定し、同一サーバ上にない地図定義なども読み込めるようにする予定があります。([Issue 115](https://github.com/code4history/Maplat/issues/115))
+* POIの指定を外部ファイルで行えるようにしたりする予定があります。([Issue 117](https://github.com/code4history/Maplat/issues/117))

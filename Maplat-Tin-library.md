@@ -1,7 +1,7 @@
 # Maplat Tin library
 
 JavaScript library which performs bijective conversion mutually between the coordinate systems of two planes based on the control points.  
-This is part of [Maplat](https://github.com/code4nara/Maplat/wiki) project.
+This is part of [Maplat](https://github.com/code4history/Maplat/wiki) project.
 
 ## Installation
 
@@ -17,7 +17,7 @@ npm install maplat_tin
 
 ### Browser
 
-Use [maplat_tin.js](https://raw.githubusercontent.com/code4nara/Maplat/master/dist/maplat_tin.js)
+Use [maplat_tin.js](https://raw.githubusercontent.com/code4history/Maplat/master/dist/maplat_tin.js)
 
 ```html
 <script type="text/javascript" src="maplat_tin.js"></script>
