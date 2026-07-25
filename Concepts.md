@@ -12,6 +12,7 @@ the TIN library.
   - [The Tin Transform Class](#the-tin-transform-class)
   - [Strict and Loose Modes](#strict-and-loose-modes)
 - [TIN Transform Library](#tin-transform-library)
+- [Internationalization](#internationalization)
 - [See Also](#see-also)
 
 ---
@@ -248,6 +249,17 @@ maintained in the [MaplatTin repository](https://github.com/code4history/MaplatT
 It is published as a separate npm package and has its own Wiki / documentation.
 
 For the Maplat-level API (MaplatUi), see [API-Reference](API-Reference).
+
+## Internationalization
+
+The viewer UI text (labels, controls, and similar chrome) supports multiple
+languages out of the box, independent of the data being displayed (map
+titles, POI names, etc., which come from the historical-map data itself and
+follow their own language settings). For the current, up-to-date list of
+supported UI languages, see the
+[README § Key Features](../blob/master/README.md#key-features) — the list is
+release-dependent and grows over time, so it is intentionally not duplicated
+here.
 
 ---
 
