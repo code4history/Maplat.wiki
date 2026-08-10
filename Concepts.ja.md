@@ -102,16 +102,36 @@ properties:
 | `fake_center` → `fakeCenter` | `fake_center` | `fakeCenter` | 現行は plain string の場合も |
 | `home_position` → `homePosition` | `home_position` | `homePosition` | camelCase 化 |
 | `default_zoom` → `defaultZoom` | `default_zoom` | `defaultZoom` | camelCase 化 |
-| `pois` | inline POI オブジェクト配列 | **POI ソース filename 配列**（例: `["tatebayashi.json", "stones_poi.geojson"]`） | POI は外部 GeoJSON ソースへ分離 |
+| `pois` | inline POI オブジェクト配列 | **レイヤ参照（ラッパー）・外部URL参照・地図内定義POI** | POI ソースのファイル名配列ではなくなりました。[現行版の POI](#現行版の-poi) を参照 |
 | `sources` ショートカット | `"osm"`, `"gsi"` | `"osm"`, `"gsi"`, **`"gsi_ortho"`** | `gsi_ortho`（オルソ画像）追加 |
-| `sources` item フィールド | `mapID`, `label`, `maptype`, `url` | + `maxZoom`, `envelopeLngLats`, `mercatorXShift`, `mercatorYShift`, `title`, `attr`, `contributor`, `author`, `createdAt` | より豊富なソースメタデータ |
-| `startFrom` | — | `startFrom` (string) | 初期表示地図指定 |
+| `sources` item フィールド | `mapID`, `label`, `maptype`, `url` | + `maxZoom`, `envelopeLngLats`, `mercatorXShift`, `mercatorYShift`, `title`, `attr`, `contributor`, `author`, `createdAt` | より豊富なソースメタデータ。`envelopeLngLats` は**利用範囲**（アプリが実際に使う範囲）を経緯度の組で指定します |
+| `startFrom` | — | `startFrom` (string) | 初期表示地図 |
 | `splash` | — | `splash` (string) | スプラッシュ画面画像 |
 | `description` | — | `description` (string) | アプリ説明文 |
 
 > JSON Schema の構造（locales 型・必須フィールド）は概念的には依然有効ですが、
 > フィールド命名規則と POI の扱いが変更されています。正本は現行の
 > `apps/sample.json` およびソースコード内の TypeScript 型定義です。
+
+#### 現行版の POI
+
+`pois` は POI ソースのファイル名配列ではありません。現行版では次の形式を
+要素として取る配列であり、混在させられます。
+
+| 形式 | 形 | 意味 |
+|---|---|---|
+| **レイヤ参照（ラッパー）** | `{ "layer": <URL または FeatureCollection>, "hide"?, "title"?, "icon"?, "selectedIcon"? }` | POI レイヤを参照し、このアプリでの見せ方だけを上書きします。参照先の中身は変更されません |
+| **外部URL参照** | `"pois/tatebayashi.geojson"` | 読み込み時に fetch され、レイヤへ正規化される URL 文字列 |
+| **地図内定義POI** | アプリ/地図 JSON へ直接書かれたインライン `FeatureCollection` | 外部ファイルを持たず、アプリ/地図ファイル自身に定義された POI |
+
+旧来の形式（POI オブジェクトの素の配列・FeatureCollection の配列・旧レイヤ辞書）も
+そのまま受理されます。
+
+これにより POI の表示属性は **2 階層**になります。POI ソース自身が持つ属性
+（`FeatureCollection.properties`）と、レイヤ参照が与える参照ごとの上書きです。
+同名の属性は上書き側が優先されます。規則は
+[MaplatCore Wiki § POI とレイヤモデル](https://github.com/code4history/MaplatCore/wiki/Concepts.ja)
+および MaplatCore リポジトリの `docs/api/maplat-core.ja.md` に記載しています。
 
 ### マップデータ形式
 

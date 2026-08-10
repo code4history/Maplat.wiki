@@ -75,7 +75,11 @@ Maplat アプリのセットアップとデプロイの手順ガイドです。
 - `img` — `apps/sample.json` で定義した POI で画像を使う場合、その画像を配置
 - `maps` — MaplatEditor で作成した compiled フォルダ下の地図定義 JSON を配置
 - `tiles` — MaplatEditor で作成した tiles フォルダ下の地図タイルフォルダを配置
-- `tmbs` — 地図選択 UI 用サムネイル（ファイル名 `{mapID}_menu.jpg`・長辺52px・手作業生成）
+- `tmbs` — 地図選択 UI 用サムネイル（ファイル名 `{mapID}_menu.jpg`）。
+  サムネイルは **512px と 52px の二段**で管理します。MaplatEditor の
+  「サムネイル管理」（「512pxを置換…」「52pxを置換…」および
+  「512pxから52pxも作成する」）が両方を生成・置換するため、
+  **手作業での生成は不要**です
 
 ## 3. MaplatEditorで地図作成後の作業
 
@@ -83,7 +87,7 @@ MaplatEditor で地図を編集後の作業は以下の通りです:
 
 1. サンプルの `maps` フォルダの中の JSON ファイルを削除し、MaplatEditor の生成した compiled フォルダ下の JSON ファイルのうち組み込みたい地図 ID のものを配置する。
 2. サンプルの `tiles` 下の地図タイルフォルダを削除し、MaplatEditor の生成した tiles フォルダ下のうち組み込みたい地図 ID のものを配置する。
-3. サンプルの `tmbs` 下の JPG ファイルを `gsi_menu.jpg` と `osm_menu.jpg` を除いて削除し、手作業生成した各地図 ID 用のサムネイル画像を配置する。
+3. サンプルの `tmbs` 下の JPG ファイルを `gsi_menu.jpg` と `osm_menu.jpg` を除いて削除し、MaplatEditor が生成した各地図 ID 用のサムネイル画像を配置する。
 4. 次項の説明に従い `apps/sample.json` の中身を書き換える。
 5. サンプルの `img` 下の画像ファイルを削除し、`apps/sample.json` で POI に使う画像を配置する。
 
@@ -130,13 +134,16 @@ MaplatEditor で地図を編集後の作業は以下の通りです:
 - `app_name` — アプリの名称
 - `home_position` — アプリのスタート時の中心経緯度 `[経度, 緯度]`
 - `sources` — アプリで使う地図 ID のリスト。`"gsi"` と `"osm"` は抜かない事（ショートカット文字列）。その他の地図は `{ "mapID": "..." }` の形で加える。
-- `pois` — 表示する POI の定義。ない場合も `"pois": []` として残す。`"image"` に画像ファイル名を設定した場合は `img` フォルダ下に配置する。
+- `pois` — 表示する POI の定義。上記の inline オブジェクトは旧来の形式であり、現行版は**レイヤ参照（ラッパー）**・**外部URL参照**・**地図内定義POI** を要素とする配列を取る（[Concepts § 現行版の POI](Concepts.ja#現行版の-poi) を参照）。POI がない場合も `"pois": []` として残す。`"image"` に画像ファイル名を設定した場合は `img` フォルダ下に配置する。
 
 > **注記**: 上記のフィールド名（`app_name`, `fake_gps`, `home_position`）は
 > 0.2.6 時代の snake_case 形式です。現行版は camelCase
 > （`appName`, `fakeGps`, `homePosition`）を使用します。
 > 現行のデータ形式は [Concepts](Concepts.ja) を、
 > 最新の API は [README](../blob/master/README.ja.md) を参照してください。
+
+スキーマの全体（現行の POI 形式を含む）は
+[Concepts § アプリケーションデータ形式](Concepts.ja#アプリケーションデータ形式) を参照してください。
 
 ## 5. クエリストリングによる動作制御
 

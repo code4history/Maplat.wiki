@@ -106,10 +106,10 @@ the 0.2.6 schema in the following ways:
 | `fake_center` → `fakeCenter` | `fake_center` | `fakeCenter` | Now often a plain string, not locales |
 | `home_position` → `homePosition` | `home_position` | `homePosition` | camelCase |
 | `default_zoom` → `defaultZoom` | `default_zoom` | `defaultZoom` | camelCase |
-| `pois` | Inline POI objects | **Array of POI source filenames** (e.g. `["tatebayashi.json", "stones_poi.geojson"]`) | POI are now external GeoJSON sources |
+| `pois` | Inline POI objects | **Layer refs, external URL references, and map-embedded POI** | No longer a plain array of source filenames. See [POI in the current version](#poi-in-the-current-version) |
 | `sources` shortcuts | `"osm"`, `"gsi"` | `"osm"`, `"gsi"`, **`"gsi_ortho"`** | `gsi_ortho` (orthophoto) added |
-| `sources` item fields | `mapID`, `label`, `maptype`, `url` | + `maxZoom`, `envelopeLngLats`, `mercatorXShift`, `mercatorYShift`, `title`, `attr`, `contributor`, `author`, `createdAt` | Richer source metadata |
-| `startFrom` | — | `startFrom` (string) | Initial map selection |
+| `sources` item fields | `mapID`, `label`, `maptype`, `url` | + `maxZoom`, `envelopeLngLats`, `mercatorXShift`, `mercatorYShift`, `title`, `attr`, `contributor`, `author`, `createdAt` | Richer source metadata. `envelopeLngLats` is the **usage extent** — the area the app actually uses — given as longitude/latitude pairs |
+| `startFrom` | — | `startFrom` (string) | Initial map |
 | `splash` | — | `splash` (string) | Splash screen image |
 | `description` | — | `description` (string) | App description |
 
@@ -117,6 +117,27 @@ the 0.2.6 schema in the following ways:
 > still valid, but the field naming convention and POI handling have changed.
 > The authoritative reference is the current `apps/sample.json` and the
 > TypeScript types in the source code.
+
+#### POI in the current version
+
+`pois` is no longer an array of POI source filenames. It is an array whose
+elements may take any of the following forms, freely mixed:
+
+| Form | Shape | What it means |
+|---|---|---|
+| **Layer ref (wrapper)** | `{ "layer": <URL or FeatureCollection>, "hide"?, "title"?, "icon"?, "selectedIcon"? }` | References a POI layer and overrides only how it is presented in this app. The referenced content itself is not modified |
+| **External URL reference** | `"pois/tatebayashi.geojson"` | A URL string that is fetched and normalised into a layer at load time |
+| **Map-embedded POI** | An inline `FeatureCollection` written directly in the app/map JSON | POI defined in the app/map file itself, with no external file |
+
+Older shapes (a bare array of POI objects, an array of FeatureCollections, and
+the legacy layer dictionary) are still accepted unchanged.
+
+This gives POI presentation **two levels**: the attributes carried by the POI
+source itself (`FeatureCollection.properties`), and the per-reference override
+supplied by a layer ref. The override wins over the source attribute of the
+same name. The rules are documented in the
+[MaplatCore Wiki § POI and layer model](https://github.com/code4history/MaplatCore/wiki/Concepts)
+and in `docs/api/maplat-core.md` of the MaplatCore repository.
 
 ### Map Data Format
 
