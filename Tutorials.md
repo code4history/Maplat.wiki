@@ -1,183 +1,247 @@
 # Tutorials
 
-Step-by-step guides for setting up and deploying a Maplat application.
+Two step-by-step guides: publishing an app you built with MaplatEditor, and
+embedding the Maplat viewer into a page of your own.
 
-> **Note (2026-07)**: This page is based on the Maplat 0.2.6 era (August 2018)
-> documentation. The current release (see the README release block) has a significantly different
-> application structure and distribution format (ESM / CDN / npm package
-> `@maplat/ui`). For the latest quick start, see the
-> [README](../blob/master/README.md).
+> **Note**: For the latest quick start (install commands, CDN URLs, version
+> numbers), see the [README](../blob/master/README.md). This page covers
+> release-independent tutorial material.
 
 ## Table of Contents
 
-- [1. Download the sample package](#1-download-the-sample-package)
-- [2. Inspect the sample package contents](#2-inspect-the-sample-package-contents)
-- [3. After creating maps with MaplatEditor](#3-after-creating-maps-with-maplateditor)
-- [4. Configure apps/sample.json](#4-configure-appssamplejson)
-- [5. Controlling app behavior via query string](#5-controlling-app-behavior-via-query-string)
-- [6. Other configuration samples](#6-other-configuration-samples)
+- [Which route is for you?](#which-route-is-for-you)
+- [Route A — Publish an app built with MaplatEditor](#route-a--publish-an-app-built-with-maplateditor)
+  - [A1. Export the app](#a1-export-the-app)
+  - [A2. What is inside the package](#a2-what-is-inside-the-package)
+  - [A3. Put it on a web server](#a3-put-it-on-a-web-server)
+  - [A4. Change behaviour without re-exporting](#a4-change-behaviour-without-re-exporting)
+  - [A5. Shareable URLs](#a5-shareable-urls)
+- [Route B — Embed the viewer in your own page](#route-b--embed-the-viewer-in-your-own-page)
+  - [B1. Load OpenLayers and Maplat UI from a CDN](#b1-load-openlayers-and-maplat-ui-from-a-cdn)
+  - [B2. The data files the viewer expects](#b2-the-data-files-the-viewer-expects)
+  - [B3. Bundler usage](#b3-bundler-usage)
+  - [B4. Options and signatures](#b4-options-and-signatures)
+- [Common pitfalls](#common-pitfalls)
 - [See Also](#see-also)
 
 ---
 
-## 1. Download the sample package
+## Which route is for you?
 
-First, download the Maplat sample package from
-[this link](https://github.com/code4history/Maplat/raw/master/example.zip).
-It is a zip file, so extract it. Place the extracted contents on a web server
-and access `index.html` — the sample Maplat with two Morioka historical maps
-will run.
+| What you want | Route |
+|---|---|
+| Publish the app you built in MaplatEditor, as it is | **Route A** — recommended for real use |
+| Put a Maplat map inside a page or site you already have | **Route B** |
 
-> Due to modern browser file-access security settings, Maplat cannot run from
-> a local folder directly. Place it on a web server.
+**These are not two alternatives — they are two stages.** The viewer loads its
+app definition, map settings, tiles and thumbnails from files laid out next to
+the page, and those files are produced by MaplatEditor. So Route B still needs
+what Route A gives you. **Read Route A first, even if your goal is Route B.**
 
-Once the sample runs, proceed to the next step.
+## Route A — Publish an app built with MaplatEditor
 
-## 2. Inspect the sample package contents
+### A1. Export the app
 
-The package has roughly the following structure:
+Build the maps, the POI sources and the app in MaplatEditor, then use its
+**Export** function. The result is a single ZIP named after the app ID.
+
+Everything up to that point — creating maps, tiling, ground control points,
+POIs, app settings, export — is covered by the
+[MaplatEditor Wiki Tutorials](https://github.com/code4history/MaplatEditor/wiki/Tutorials).
+This page picks up **after** you have the ZIP.
+
+### A2. What is inside the package
+
+Unzip it and you get a complete static site:
 
 ```
-├apps
-│  └sample.json
-├dist
-│  └several js/css files
-├fonts
-│  └several font files
-├img
-│  └several image files
-├index.html
-├locales
-│  └several i18n files/folders
-├maps
-│  └several map definition json files
-├parts
-│  └several UI part images
-├tiles
-│  └several map tile folders
-└tmbs
-   └several thumbnail files for map selector UI
+{appID}/
+├ index.html          entry page; loads the viewer and starts it
+├ favicon.ico
+├ service-worker.js   only when Cache is enabled
+├ apps/               the app definition
+├ maps/               map and base map settings
+├ tiles/              map tiles
+├ tmbs/               thumbnails for the map selector UI
+├ merc/               Mercator tile sets, if the app uses them
+├ pois/               POI sources (GeoJSON)
+├ imgs/               POI icons
+├ img/                splash image
+├ pwa/                manifest and icons, when PWA is enabled
+└ assets/             the viewer itself, plus OpenLayers and the UI locales
 ```
 
-Files/folders that do **not** need modification:
+Two things follow from this layout.
 
-- `dist` folder
-- `fonts` folder
-- `index.html` (unless you rename `apps/sample.json`)
-- `locales` folder
-- `parts` folder
-- `tmbs/gsi_menu.jpg`, `tmbs/osm_menu.jpg`
+- **The package is self-contained.** The viewer, OpenLayers and the interface
+  translations all live in `assets/`, so the app does not depend on a CDN at
+  runtime. The one exception is MapLibre GL JS / Mapbox GL JS, which are loaded
+  from a CDN and only when the app actually contains a source of that kind.
+- **Nothing in here is meant to be edited by hand.** When the data changes,
+  change it in MaplatEditor and export again. The exceptions are the two
+  behaviour switches described in [A4](#a4-change-behaviour-without-re-exporting).
 
-Files that **must** be edited:
+### A3. Put it on a web server
 
-- `apps/sample.json`
+Upload the whole unzipped folder and open `index.html`.
 
-Folders whose contents must be **replaced**:
+> The viewer fetches its app definition and map settings over HTTP, so it
+> **cannot run from a local folder** (`file://`). Put it on a web server —
+> any static hosting will do.
 
-- `img` — images referenced by POI definitions in `apps/sample.json`
-- `maps` — compiled map definition JSON files generated by MaplatEditor
-- `tiles` — map tile folders generated by MaplatEditor
-- `tmbs` — thumbnail images for the map selector UI, named `{mapID}_menu.jpg`.
-  Thumbnails are managed in **two sizes**: a 512px master and the 52px image
-  the selector displays. MaplatEditor produces and replaces both under
-  *Thumbnail management* (*Replace 512px…* / *Replace 52px…*, with *Also
-  create 52px from 512px*), so they are **not** created by hand any more
+A sub-directory is fine. Every path the viewer uses is relative to the page, so
+`https://example.com/maps/morioka/` works exactly like a site root.
 
-## 3. After creating maps with MaplatEditor
+### A4. Change behaviour without re-exporting
 
-After editing a map in MaplatEditor, the workflow is:
-
-1. Delete the JSON files in the sample `maps` folder, then copy the desired compiled JSON files from MaplatEditor's output.
-2. Delete the tile folders in the sample `tiles` folder, then copy the desired tile folders from MaplatEditor's output.
-3. Delete the JPG files in `tmbs` (except `gsi_menu.jpg` and `osm_menu.jpg`), then place the thumbnails MaplatEditor produced for each map ID.
-4. Rewrite `apps/sample.json` as described in the next section.
-5. Delete images in the `img` folder, then place any POI images referenced by `apps/sample.json`.
-
-## 4. Configure apps/sample.json
-
-The `apps/sample.json` file looks like this:
-
-```json
-{
-    "app_name" : {
-        "ja" : "盛岡市古地図アプリ",
-        "en" : "Historical Map Application of Morioka"
-    },
-    "lang" : "ja",
-    "fake_gps" : true,
-    "fake_center" : {
-        "ja" : "盛岡市",
-        "en" : "Morioka"
-    },
-    "fake_radius" : 10,
-    "home_position" : [141.149989, 39.699952],
-    "default_zoom" : 17,
-    "sources" : [
-        { "mapID" : "morioka_ndl" },
-        { "mapID" : "morioka" },
-        "gsi",
-        "osm"
-    ],
-    "pois" : [
-        {
-            "name" : { "ja" : "盛岡城", "en" : "Morioka Castle" },
-            "address" : "岩手県盛岡市内丸1-37",
-            "lat" : 39.69994722,
-            "lng" : 141.1501111,
-            "desc" : "南部（盛岡）藩南部氏の居城...",
-            "image" : "moriokajo.jpg"
-        }
-    ]
-}
-```
-
-Key fields to change:
-
-- `app_name` — application title
-- `home_position` — center coordinates `[longitude, latitude]` at start
-- `sources` — list of map IDs. Keep `"gsi"` and `"osm"` (shortcut strings). Other maps use `{ "mapID": "..." }` form.
-- `pois` — POI definitions. The inline objects above are the legacy form. The current version takes an array of **layer refs (wrappers)**, **external URL references**, and **map-embedded POI**; see [Concepts § POI in the current version](Concepts#poi-in-the-current-version). If there are no POIs, keep `"pois": []`. If a POI has an `"image"`, place that image in the `img` folder.
-
-> **Note**: The field names above (`app_name`, `fake_gps`, `home_position`) are
-> the 0.2.6-era snake_case form. The current version uses camelCase
-> (`appName`, `fakeGps`, `homePosition`). See [Concepts](Concepts) for the
-> current data format and the [README](../blob/master/README.md) for the
-> latest API.
-
-See [Concepts § Application Data Format](Concepts#application-data-format) for the full schema, including the current POI forms.
-
-## 5. Controlling app behavior via query string
-
-With the app running at `http://localhost/`, you can control behavior via query strings:
+The generated `index.html` copies **any query parameter** into the option object
+before it starts the viewer. So you can change behaviour by URL alone:
 
 | Query | Effect |
 |---|---|
-| `?appid=hoge` | Load `hoge.json` instead of `sample.json` |
-| `?lang=en` | Force English UI (normally auto-detected from browser settings) |
-| `?overlay=true` | Show historical map as an overlay on the standard map |
+| `?lang=en` | Force the English UI (otherwise detected from the browser) |
+| `?overlay=true` | Show the historical map as an overlay on the modern map |
+| `?appid=hoge` | Load `apps/hoge.json` instead of the exported app definition — useful only if you place more than one definition under `apps/` |
 
-You can also bake these defaults into `index.html` by setting the `option` object:
+Values `true` and `false` become booleans; everything else is passed through as
+a string. **There is no fixed list of accepted keys** — any property of the
+option object works this way. See
+[API-Reference § MaplatAppOption Categories](API-Reference#maplatappoption-categories)
+for what those properties are.
+
+> **This is a property of the generated page, not of the library.** `@maplat/ui`
+> never reads the URL query by itself. If you build your own page (Route B), you
+> get this behaviour only if you write those few lines yourself.
+
+To bake in a default instead, edit the option object near the bottom of
+`index.html`:
 
 ```javascript
 var option = {
-    appid: "hoge",
-    lang: "en",
-    overlay: true
+  "appid": "myApp",
+  "lang": "en",
+  "overlay": true
 };
 ```
 
-## 6. Other configuration samples
+### A5. Shareable URLs
 
-The app configuration supports many more features, including:
+When **State URL** is enabled in the app settings, the viewer keeps the current
+map, position, zoom and rotation in the URL after `#!`. The address bar always
+holds a link back to exactly what the visitor is looking at:
 
-- TMS/WMTS historical maps as base or overlay sources
-- Displaying external websites (e.g. Wikipedia) as POI content
+```
+https://example.com/myApp/#!s:morioka/b:gsi/x:141.149989/y:39.699952/z:17
+```
 
-Sample configuration files for reference:
+That URL can be bookmarked, shared, or reopened later. Enabling **Share** in the
+same settings adds the sharing UI that hands the visitor this link directly.
 
-- [Tatebayashi](https://github.com/code4history/Maplat/blob/gh-pages/apps/tatebayashi.json)
-- [Nara](https://github.com/code4history/Maplat/blob/gh-pages/apps/nara.json)
-- [Aizuwakamatsu](https://github.com/code4history/Maplat/blob/gh-pages/apps/aizu.json)
+The individual keys are an internal encoding and may grow between releases —
+treat the URL as opaque rather than assembling one by hand.
+
+## Route B — Embed the viewer in your own page
+
+### B1. Load OpenLayers and Maplat UI from a CDN
+
+For a page of your own without a build step, load OpenLayers **first** and
+Maplat UI after it. Maplat UI expects the global `ol` namespace to exist.
+
+```html
+<!-- OpenLayers CSS and JS (required, and must come first) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@10/ol.min.css">
+<script src="https://cdn.jsdelivr.net/npm/ol@10/dist/ol.min.js"></script>
+
+<!-- Replace <version> with the release listed in the README release block. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@maplat/ui@<version>/dist/maplat_ui.css">
+<!-- Replace <version> with the release listed in the README release block. -->
+<script src="https://cdn.jsdelivr.net/npm/@maplat/ui@<version>/dist/maplat_ui.umd.js"></script>
+
+<div id="map_div" style="width: 100%; height: 100vh;"></div>
+
+<script>
+  MaplatUi.createObject({ appid: "myApp" }).then(function (app) {
+    console.log("Maplat initialized", app);
+  });
+</script>
+```
+
+`createObject` returns a Promise that resolves once the map data is loaded and
+the coordinate transform is ready.
+
+### B2. The data files the viewer expects
+
+The snippet above will not show a map on its own. `appid` tells the viewer to
+fetch `apps/myApp.json` **relative to your page**, and that definition points at
+further files, again relative to the page:
+
+```
+your-page/
+├ index.html      your own page, with the snippet above
+├ apps/           apps/<appid>.json — the app definition
+├ maps/           maps/<mapID>.json — one per map and base map
+├ tiles/          tiles/<mapID>/{z}/{x}/{y}.<ext>
+├ tmbs/           thumbnails for the map selector UI
+└ pois/           POI sources referenced by the app definition
+```
+
+**Take these folders from the package you exported in Route A** and drop them
+next to your page. They are the same files, laid out the same way; Route A's
+`index.html` and `assets/` are the parts you are replacing with your own page
+and your CDN tags.
+
+For what goes inside those files, see
+[Concepts § Application Data Format](Concepts#application-data-format) and
+[Concepts § POI in the current version](Concepts#poi-in-the-current-version).
+A working, current app definition lives in the repository at
+[`public/apps/sample.json`](../blob/master/public/apps/sample.json).
+
+### B3. Bundler usage
+
+For a project with a bundler, install the package and import it as an ES module.
+OpenLayers is a peer dependency and is installed separately.
+
+```bash
+pnpm add @maplat/ui ol
+```
+
+```javascript
+import { MaplatUi } from '@maplat/ui';
+import '@maplat/ui/dist/maplat_ui.css';
+
+MaplatUi.createObject({ appid: 'myApp' }).then(app => {
+  // Application initialized
+});
+```
+
+The data files from [B2](#b2-the-data-files-the-viewer-expects) still apply:
+place them where the built page can reach them (in most bundlers, the public or
+static directory).
+
+### B4. Options and signatures
+
+This page deliberately does not list the option properties or the method
+signatures, so that there is only one place to keep them correct.
+
+- [API-Reference](API-Reference) — the lifecycle, the option categories, and
+  framework integration patterns
+- [`docs/api/`](../blob/master/docs/api/) — the authoritative signature list
+- [MaplatCore Wiki Tutorials](https://github.com/code4history/MaplatCore/wiki/Tutorials)
+  — the layer below the UI (`@maplat/core`): event handling, runtime POI layer
+  management, lines and vectors
+
+## Common pitfalls
+
+- **Nothing renders when opened from the file system.** The viewer fetches JSON,
+  which browsers refuse over `file://`. Serve the folder over HTTP instead.
+- **`Invalid Maplat option key: … Use "…" instead.`** App definitions written
+  for old releases used snake_case names such as `app_name` or `home_position`.
+  The current version rejects them instead of converting them. The mapping to
+  the current camelCase names is in
+  [Concepts § Application Data Format](Concepts#application-data-format).
+- **A base map silently disappears.** Mapbox and MapLibre base maps need their
+  GL library, which is loaded from a CDN. If the CDN is unreachable, that one
+  source is dropped with a warning and the rest of the app keeps working.
 
 ---
 
@@ -186,6 +250,7 @@ Sample configuration files for reference:
 ## See Also
 
 - [Home](Home)
-- [Concepts](Concepts) — data format details
+- [Concepts](Concepts) — data formats and coordinate transform theory
 - [API-Reference](API-Reference) — API concepts and usage patterns
+- [Gallery](Gallery) — published Maplat apps you can open and try
 - [README](../blob/master/README.md) — latest quick start

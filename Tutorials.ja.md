@@ -1,182 +1,235 @@
 # Tutorials（日本語）
 
-Maplat アプリのセットアップとデプロイの手順ガイドです。
+2 つの手順ガイドです。MaplatEditor で作ったアプリを公開する道と、
+自分のページに Maplat ビューアを組み込む道を扱います。
 
-> **注記（2026-07）**: このページは Maplat 0.2.6 時代（2018年8月）の記述をベースにしています。
-> 現行版（README のリリースブロックを参照）とはアプリ構造・配布形態が大きく異なります（ESM / CDN / npm パッケージ
-> `@maplat/ui`）。最新のクイックスタートは [README](../blob/master/README.ja.md) を参照してください。
+> **注記**: 最新のクイックスタート（インストールコマンド・CDN の URL・バージョン番号）は
+> [README](../blob/master/README.ja.md) を参照してください。このページはリリースに依存しない
+> チュートリアルの内容を扱います。
 
 ## 目次
 
-- [1. サンプルパッケージのダウンロード](#1-サンプルパッケージのダウンロード)
-- [2. サンプルパッケージの中身の確認](#2-サンプルパッケージの中身の確認)
-- [3. MaplatEditorで地図作成後の作業](#3-maplateditorで地図作成後の作業)
-- [4. apps/sample.json の設定](#4-appssamplejson-の設定)
-- [5. クエリストリングによる動作制御](#5-クエリストリングによる動作制御)
-- [6. その他の設定サンプル](#6-その他の設定サンプル)
+- [どちらの道を選ぶか](#どちらの道を選ぶか)
+- [道 A — MaplatEditor で作ったアプリを公開する](#道-a--maplateditor-で作ったアプリを公開する)
+  - [A1. アプリを書き出す](#a1-アプリを書き出す)
+  - [A2. パッケージの中身](#a2-パッケージの中身)
+  - [A3. Web サーバに置く](#a3-web-サーバに置く)
+  - [A4. 書き出し直さずに挙動を変える](#a4-書き出し直さずに挙動を変える)
+  - [A5. 共有できる URL](#a5-共有できる-url)
+- [道 B — 自分のページにビューアを組み込む](#道-b--自分のページにビューアを組み込む)
+  - [B1. OpenLayers と Maplat UI を CDN から読み込む](#b1-openlayers-と-maplat-ui-を-cdn-から読み込む)
+  - [B2. ビューアが探すデータファイル](#b2-ビューアが探すデータファイル)
+  - [B3. バンドラで使う](#b3-バンドラで使う)
+  - [B4. オプションとシグネチャ](#b4-オプションとシグネチャ)
+- [よくあるつまずき](#よくあるつまずき)
 - [関連ページ](#関連ページ)
 
 ---
 
-## 1. サンプルパッケージのダウンロード
+## どちらの道を選ぶか
 
-まず、Maplat のサンプルパッケージを
-[こちらのリンク](https://github.com/code4history/Maplat/raw/master/example.zip)
-からダウンロードしてください。zip ファイルなので解凍してください。
-解凍内容を Web サーバ上に配置し、`index.html` にアクセスするだけで、
-盛岡の古地図2枚を含んだサンプル Maplat が動作します。
+| やりたいこと | 道 |
+|---|---|
+| MaplatEditor で作ったアプリを、そのまま公開したい | **道 A** — 実際に使うならこちら |
+| すでにあるページやサイトの中に Maplat の地図を置きたい | **道 B** |
 
-> モダンブラウザのファイルアクセスセキュリティ設定の関係上、Maplat は
-> ローカルフォルダからの実行はできません。必ず Web サーバに配置してください。
+**この 2 つは代替案ではなく、段階です。** ビューアはアプリ定義・地図設定・タイル・サムネイルを
+ページの隣に置かれたファイルから読み込みますが、それらを作るのは MaplatEditor です。
+∴ 道 B にも道 A の成果物が要ります。**道 B が目的の場合でも、まず道 A を読んでください。**
 
-サンプルが動作するのを確認したら、次の手順に移ってください。
+## 道 A — MaplatEditor で作ったアプリを公開する
 
-## 2. サンプルパッケージの中身の確認
+### A1. アプリを書き出す
 
-サンプルパッケージの中身は概ね以下のような構成になっています:
+MaplatEditor で地図・POI ソース・アプリを作り、**書き出し**機能を使います。
+成果物はアプリ ID の名前を持つ ZIP 1 本です。
+
+そこまでの手順 — 地図の作成・タイル化・GCP の設定・POI・アプリ設定・書き出し — は
+[MaplatEditor Wiki の Tutorials](https://github.com/code4history/MaplatEditor/wiki/Tutorials.ja)
+が扱います。このページは **ZIP を手に入れた後**から始まります。
+
+### A2. パッケージの中身
+
+解凍すると、そのまま配れる静的サイトが出てきます:
 
 ```
-├apps
-│  └sample.json
-├dist
-│  └いくつかのjs/cssファイル
-├fonts
-│  └いくつかのフォントファイル
-├img
-│  └いくつかの画像ファイル
-├index.html
-├locales
-│  └いくつかの多言語化用ファイル/フォルダ
-├maps
-│  └いくつかの地図定義json
-├parts
-│  └いくつかのUIパーツ用画像
-├tiles
-│  └いくつかの地図タイルフォルダ
-└tmbs
-   └いくつかの地図選択UI用サムネイルファイル
+{appID}/
+├ index.html          入口のページ。ビューアを読み込んで起動する
+├ favicon.ico
+├ service-worker.js   キャッシュを有効にした場合のみ
+├ apps/               アプリ定義
+├ maps/               地図・ベースマップの設定
+├ tiles/              地図タイル
+├ tmbs/               地図選択 UI 用サムネイル
+├ merc/               メルカトルタイルセット（使う場合）
+├ pois/               POI ソース（GeoJSON）
+├ imgs/               POI アイコン
+├ img/                スプラッシュ画像
+├ pwa/                マニフェストとアイコン（PWA 有効時）
+└ assets/             ビューア本体・OpenLayers・UI の言語リソース
 ```
 
-変更する必要のないファイル/フォルダ:
+この構成から 2 つのことが導かれます。
 
-- `dist` フォルダ
-- `fonts` フォルダ
-- `index.html`（ただし `apps/sample.json` の名前を変えたい等カスタマイズする際は内容変更要）
-- `locales` フォルダ
-- `parts` フォルダ
-- `tmbs/gsi_menu.jpg`, `tmbs/osm_menu.jpg`
+- **パッケージは自己完結しています。** ビューアも OpenLayers も UI の翻訳もすべて `assets/` の
+  中にあり、実行時に CDN へ依存しません。唯一の例外は MapLibre GL JS / Mapbox GL JS で、
+  これらは CDN から、かつ当該種別のソースをアプリが実際に含む場合にだけ読み込まれます。
+- **中身を手で書き換えることは想定していません。** データを変えるときは MaplatEditor 側で変えて
+  書き出し直します。例外は [A4](#a4-書き出し直さずに挙動を変える) で述べる 2 つの切り替えだけです。
 
-内容を修正しないといけないファイル:
+### A3. Web サーバに置く
 
-- `apps/sample.json`
+解凍したフォルダごとアップロードし、`index.html` を開きます。
 
-中身のファイルを差し替えないといけないフォルダ:
+> ビューアはアプリ定義と地図設定を HTTP 経由で取得するため、
+> **ローカルフォルダ（`file://`）からは動きません。** 必ず Web サーバに置いてください。
+> 静的ホスティングであれば何でも構いません。
 
-- `img` — `apps/sample.json` で定義した POI で画像を使う場合、その画像を配置
-- `maps` — MaplatEditor で作成した compiled フォルダ下の地図定義 JSON を配置
-- `tiles` — MaplatEditor で作成した tiles フォルダ下の地図タイルフォルダを配置
-- `tmbs` — 地図選択 UI 用サムネイル（ファイル名 `{mapID}_menu.jpg`）。
-  サムネイルは **512px と 52px の二段**で管理します。MaplatEditor の
-  「サムネイル管理」（「512pxを置換…」「52pxを置換…」および
-  「512pxから52pxも作成する」）が両方を生成・置換するため、
-  **手作業での生成は不要**です
+サブディレクトリでも動きます。ビューアが使うパスはすべてページからの相対なので、
+`https://example.com/maps/morioka/` でもサイトのルートと同じように動作します。
 
-## 3. MaplatEditorで地図作成後の作業
+### A4. 書き出し直さずに挙動を変える
 
-MaplatEditor で地図を編集後の作業は以下の通りです:
-
-1. サンプルの `maps` フォルダの中の JSON ファイルを削除し、MaplatEditor の生成した compiled フォルダ下の JSON ファイルのうち組み込みたい地図 ID のものを配置する。
-2. サンプルの `tiles` 下の地図タイルフォルダを削除し、MaplatEditor の生成した tiles フォルダ下のうち組み込みたい地図 ID のものを配置する。
-3. サンプルの `tmbs` 下の JPG ファイルを `gsi_menu.jpg` と `osm_menu.jpg` を除いて削除し、MaplatEditor が生成した各地図 ID 用のサムネイル画像を配置する。
-4. 次項の説明に従い `apps/sample.json` の中身を書き換える。
-5. サンプルの `img` 下の画像ファイルを削除し、`apps/sample.json` で POI に使う画像を配置する。
-
-## 4. apps/sample.json の設定
-
-`apps/sample.json` の中身は以下のようになっています:
-
-```json
-{
-    "app_name" : {
-        "ja" : "盛岡市古地図アプリ",
-        "en" : "Historical Map Application of Morioka"
-    },
-    "lang" : "ja",
-    "fake_gps" : true,
-    "fake_center" : {
-        "ja" : "盛岡市",
-        "en" : "Morioka"
-    },
-    "fake_radius" : 10,
-    "home_position" : [141.149989, 39.699952],
-    "default_zoom" : 17,
-    "sources" : [
-        { "mapID" : "morioka_ndl" },
-        { "mapID" : "morioka" },
-        "gsi",
-        "osm"
-    ],
-    "pois" : [
-        {
-            "name" : { "ja" : "盛岡城", "en" : "Morioka Castle" },
-            "address" : "岩手県盛岡市内丸1-37",
-            "lat" : 39.69994722,
-            "lng" : 141.1501111,
-            "desc" : "南部（盛岡）藩南部氏の居城...",
-            "image" : "moriokajo.jpg"
-        }
-    ]
-}
-```
-
-主に変えるべきところ:
-
-- `app_name` — アプリの名称
-- `home_position` — アプリのスタート時の中心経緯度 `[経度, 緯度]`
-- `sources` — アプリで使う地図 ID のリスト。`"gsi"` と `"osm"` は抜かない事（ショートカット文字列）。その他の地図は `{ "mapID": "..." }` の形で加える。
-- `pois` — 表示する POI の定義。上記の inline オブジェクトは旧来の形式であり、現行版は**レイヤ参照（ラッパー）**・**外部URL参照**・**地図内定義POI** を要素とする配列を取る（[Concepts § 現行版の POI](Concepts.ja#現行版の-poi) を参照）。POI がない場合も `"pois": []` として残す。`"image"` に画像ファイル名を設定した場合は `img` フォルダ下に配置する。
-
-> **注記**: 上記のフィールド名（`app_name`, `fake_gps`, `home_position`）は
-> 0.2.6 時代の snake_case 形式です。現行版は camelCase
-> （`appName`, `fakeGps`, `homePosition`）を使用します。
-> 現行のデータ形式は [Concepts](Concepts.ja) を、
-> 最新の API は [README](../blob/master/README.ja.md) を参照してください。
-
-スキーマの全体（現行の POI 形式を含む）は
-[Concepts § アプリケーションデータ形式](Concepts.ja#アプリケーションデータ形式) を参照してください。
-
-## 5. クエリストリングによる動作制御
-
-アプリが `http://localhost/` で動作している場合、クエリストリングで動作を制御できます:
+書き出された `index.html` は、ビューアを起動する前に**任意のクエリパラメータ**を
+オプションへ流し込みます。∴ URL だけで挙動を変えられます:
 
 | クエリ | 効果 |
 |---|---|
-| `?appid=hoge` | `sample.json` ではなく `hoge.json` を読み込む |
-| `?lang=en` | 英語版として動作（通常はブラウザ設定から自動判定） |
-| `?overlay=true` | 古地図を標準地図の上にオーバーレイ表示 |
+| `?lang=en` | UI を英語で動かす（通常はブラウザ設定から自動判定） |
+| `?overlay=true` | 古地図を現代地図の上にオーバーレイ表示する |
+| `?appid=hoge` | 書き出されたアプリ定義ではなく `apps/hoge.json` を読み込む。`apps/` の下に定義を複数置いた場合にだけ意味がある |
 
-`index.html` の `option` オブジェクトを書き換えることでデフォルト値を組み込むこともできます:
+`true` と `false` は真偽値になり、それ以外は文字列のまま渡されます。
+**受け付けるキーの決まった一覧はありません** —— オプションのどのプロパティでも同じように働きます。
+どんなプロパティがあるかは
+[API-Reference § MaplatAppOption のカテゴリ](API-Reference.ja#maplatappoption-のカテゴリ)
+を参照してください。
+
+> **これは書き出されたページの性質であって、ライブラリの機能ではありません。** `@maplat/ui` は
+> URL のクエリを自分で読むことがありません。自分でページを作る場合（道 B）は、同じ数行を
+> 自分で書いたときにだけこの挙動が手に入ります。
+
+既定値として焼き込みたい場合は、`index.html` の末尾近くにあるオプションを書き換えます:
 
 ```javascript
 var option = {
-    appid: "hoge",
-    lang: "en",
-    overlay: true
+  "appid": "myApp",
+  "lang": "en",
+  "overlay": true
 };
 ```
 
-## 6. その他の設定サンプル
+### A5. 共有できる URL
 
-アプリ設定には以下のような様々な機能があります:
+アプリ設定で **State URL** を有効にすると、ビューアは現在の地図・位置・ズーム・回転を
+URL の `#!` 以降に保ち続けます。アドレスバーが常に「いま見えているもの」へのリンクになります:
 
-- TMS/WMTS で定義された古地図の導入（ベースマップ・オーバーレイ双方として導入可能）
-- POI として他の Web サイト（Wikipedia 等）を表示
+```
+https://example.com/myApp/#!s:morioka/b:gsi/x:141.149989/y:39.699952/z:17
+```
 
-参考になる設定ファイル:
+この URL はブックマークでき、共有でき、後から開き直せます。同じ設定で **共有** を有効にすると、
+このリンクを利用者へ直接渡す共有 UI が加わります。
 
-- [ぷらっと館林](https://github.com/code4history/Maplat/blob/gh-pages/apps/tatebayashi.json)
-- [ぷらっと奈良](https://github.com/code4history/Maplat/blob/gh-pages/apps/nara.json)
-- [ぷらっと会津若松](https://github.com/code4history/Maplat/blob/gh-pages/apps/aizu.json)
+個々のキーは内部的な符号化であり、リリースごとに増えることがあります。
+∴ 手で組み立てるのではなく、不透明な文字列として扱ってください。
+
+## 道 B — 自分のページにビューアを組み込む
+
+### B1. OpenLayers と Maplat UI を CDN から読み込む
+
+ビルド工程を持たない自前のページでは、**先に** OpenLayers を、その後に Maplat UI を
+読み込みます。Maplat UI はグローバルの `ol` が存在することを前提とします。
+
+```html
+<!-- OpenLayers の CSS と JS（必須。かつ先に読むこと） -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@10/ol.min.css">
+<script src="https://cdn.jsdelivr.net/npm/ol@10/dist/ol.min.js"></script>
+
+<!-- <version> は README のリリースブロックに載っている版へ置き換えてください。 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@maplat/ui@<version>/dist/maplat_ui.css">
+<!-- <version> は README のリリースブロックに載っている版へ置き換えてください。 -->
+<script src="https://cdn.jsdelivr.net/npm/@maplat/ui@<version>/dist/maplat_ui.umd.js"></script>
+
+<div id="map_div" style="width: 100%; height: 100vh;"></div>
+
+<script>
+  MaplatUi.createObject({ appid: "myApp" }).then(function (app) {
+    console.log("Maplat initialized", app);
+  });
+</script>
+```
+
+`createObject` は Promise を返し、地図データの読み込みと座標変換の準備が終わった時点で解決します。
+
+### B2. ビューアが探すデータファイル
+
+上のコードだけでは地図は出ません。`appid` は「**ページからの相対**で `apps/myApp.json` を取得せよ」
+という指示であり、その定義がさらに別のファイルを、やはりページからの相対で指します:
+
+```
+your-page/
+├ index.html      上のコードを書いた自前のページ
+├ apps/           apps/<appid>.json — アプリ定義
+├ maps/           maps/<mapID>.json — 地図・ベースマップごとに 1 つ
+├ tiles/          tiles/<mapID>/{z}/{x}/{y}.<ext>
+├ tmbs/           地図選択 UI 用サムネイル
+└ pois/           アプリ定義から参照される POI ソース
+```
+
+**これらのフォルダは、道 A で書き出したパッケージから持ってきます。** 同じファイルを同じ配置で
+置くだけです。道 A の `index.html` と `assets/` にあたる部分を、自前のページと CDN のタグで
+置き換えている、という関係になります。
+
+各ファイルの中身については
+[Concepts § アプリケーションデータ形式](Concepts.ja#アプリケーションデータ形式) と
+[Concepts § 現行版の POI](Concepts.ja#現行版の-poi) を参照してください。
+現行版で動くアプリ定義の実例がリポジトリ内の
+[`public/apps/sample.json`](../blob/master/public/apps/sample.json) にあります。
+
+### B3. バンドラで使う
+
+バンドラを使うプロジェクトでは、パッケージを導入して ES モジュールとして import します。
+OpenLayers は peer dependency なので別途導入します。
+
+```bash
+pnpm add @maplat/ui ol
+```
+
+```javascript
+import { MaplatUi } from '@maplat/ui';
+import '@maplat/ui/dist/maplat_ui.css';
+
+MaplatUi.createObject({ appid: 'myApp' }).then(app => {
+  // アプリケーションの初期化完了
+});
+```
+
+[B2](#b2-ビューアが探すデータファイル) のデータファイルはこの場合も必要です。
+ビルド後のページから辿れる場所（多くのバンドラでは public / static ディレクトリ）へ置いてください。
+
+### B4. オプションとシグネチャ
+
+このページはオプションのプロパティ一覧やメソッドのシグネチャを意図的に載せていません。
+正しく保つ場所を 1 か所に閉じるためです。
+
+- [API-Reference](API-Reference.ja) — ライフサイクル・オプションのカテゴリ・
+  フレームワーク組み込みのパターン
+- [`docs/api/`](../blob/master/docs/api/) — シグネチャの正本
+- [MaplatCore Wiki の Tutorials](https://github.com/code4history/MaplatCore/wiki/Tutorials.ja)
+  — UI の下の層（`@maplat/core`）。イベント処理・実行時の POI レイヤ操作・線とベクタ
+
+## よくあるつまずき
+
+- **ファイルシステムから開くと何も表示されない。** ビューアは JSON を fetch しますが、
+  ブラウザは `file://` でこれを拒否します。HTTP で配信してください。
+- **`Invalid Maplat option key: … Use "…" instead.`** 旧リリース向けに書かれたアプリ定義は
+  `app_name` や `home_position` のような snake_case を使っていました。現行版はこれらを変換せず
+  拒否します。現行の camelCase への対応表は
+  [Concepts § アプリケーションデータ形式](Concepts.ja#アプリケーションデータ形式) にあります。
+- **ベースマップが黙って消える。** Mapbox / MapLibre のベースマップは GL ライブラリを必要とし、
+  それは CDN から読み込まれます。CDN に到達できない場合、そのソースだけが警告つきで落ち、
+  残りのアプリは動き続けます。
 
 ---
 
@@ -185,6 +238,7 @@ var option = {
 ## 関連ページ
 
 - [Home](Home.ja)
-- [Concepts](Concepts.ja) — データ形式の詳細
+- [Concepts](Concepts.ja) — データ形式と座標変換の理論
 - [API-Reference](API-Reference.ja) — API の概念と利用パターン
+- [Gallery](Gallery.ja) — 公開されている Maplat アプリ（実際に開いて試せます）
 - [README](../blob/master/README.ja.md) — 最新のクイックスタート
