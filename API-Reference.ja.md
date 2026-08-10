@@ -60,8 +60,10 @@ OpenLayers を **先に** 読み込む必要があります。
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@10/ol.min.css">
 <script src="https://cdn.jsdelivr.net/npm/ol@10/dist/ol.min.js"></script>
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@maplat/ui@0.12.2/dist/maplat_ui.css">
-<script src="https://cdn.jsdelivr.net/npm/@maplat/ui@0.12.2/dist/maplat_ui.umd.js"></script>
+<!-- <version> は README のリリースブロックに記載のリリースへ置き換えてください。 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@maplat/ui@<version>/dist/maplat_ui.css">
+<!-- <version> は README のリリースブロックに記載のリリースへ置き換えてください。 -->
+<script src="https://cdn.jsdelivr.net/npm/@maplat/ui@<version>/dist/maplat_ui.umd.js"></script>
 
 <div id="map_div"></div>
 <script>

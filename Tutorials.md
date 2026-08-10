@@ -3,7 +3,7 @@
 Step-by-step guides for setting up and deploying a Maplat application.
 
 > **Note (2026-07)**: This page is based on the Maplat 0.2.6 era (August 2018)
-> documentation. The current version (0.12.2) has a significantly different
+> documentation. The current release (see the README release block) has a significantly different
 > application structure and distribution format (ESM / CDN / npm package
 > `@maplat/ui`). For the latest quick start, see the
 > [README](../blob/master/README.md).

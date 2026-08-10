@@ -62,8 +62,10 @@ You must load OpenLayers **before** Maplat UI.
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@10/ol.min.css">
 <script src="https://cdn.jsdelivr.net/npm/ol@10/dist/ol.min.js"></script>
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@maplat/ui@0.12.2/dist/maplat_ui.css">
-<script src="https://cdn.jsdelivr.net/npm/@maplat/ui@0.12.2/dist/maplat_ui.umd.js"></script>
+<!-- Replace <version> with the release listed in the README release block. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@maplat/ui@<version>/dist/maplat_ui.css">
+<!-- Replace <version> with the release listed in the README release block. -->
+<script src="https://cdn.jsdelivr.net/npm/@maplat/ui@<version>/dist/maplat_ui.umd.js"></script>
 
 <div id="map_div"></div>
 <script>
