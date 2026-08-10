@@ -190,6 +190,10 @@ next to your page. They are the same files, laid out the same way; Route A's
 `index.html` and `assets/` are the parts you are replacing with your own page
 and your CDN tags.
 
+> Because these are fetched over HTTP, your page has the same constraint as
+> Route A: **it cannot run from `file://`.** Use a local dev server while you
+> are building it.
+
 For what goes inside those files, see
 [Concepts § Application Data Format](Concepts#application-data-format) and
 [Concepts § POI in the current version](Concepts#poi-in-the-current-version).
