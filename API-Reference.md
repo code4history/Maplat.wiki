@@ -114,7 +114,7 @@ the source of truth.
 
 See:
 - [`docs/api/`](../blob/master/docs/api/) — authoritative API signatures
-- [README §API Documentation](../blob/master/README.md#api-documentation) —
+- [README §API reference](../blob/master/README.md#api-reference) —
   overview and quick reference
 
 ---

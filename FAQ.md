@@ -33,8 +33,7 @@ Versions before 0.12.2 were published under the "Maplat Limited License 1.1"
 (a restricted license). Starting from 0.12.2, Maplat has reverted to
 Apache License 2.0. Note that npmjs.com still shows the restricted license
 notation for past versions — this is an npm display limitation, not a current
-licensing issue. See [known-discrepancies](../blob/master/FOSS4G_PREPARE/doc-architecture/known-discrepancies.md)
-for details.
+licensing issue.
 
 ## Can I embed historical maps in my own app?
 
@@ -45,8 +44,7 @@ section for details.
 
 ## The Hiroshima demo returns 404
 
-The demo at `s.maplat.jp/r/hiroshimamap/` is a known issue
-([known-discrepancies E.1](../blob/master/FOSS4G_PREPARE/doc-architecture/known-discrepancies.md)).
+The demo at `s.maplat.jp/r/hiroshimamap/` is a known issue.
 It is scheduled to be fixed before the FOSS4G 2026 conference period. During
 the conference, the latest demo will be available at the Code for History
 booth.

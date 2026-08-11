@@ -91,7 +91,7 @@ properties:
         image: { type: "string" }
 ```
 
-#### 現行版との差異（2026-07 �照合）
+#### 現行版との差異（2026-07 照合）
 
 現行の `apps/sample.json`（`foss4g-stories` ブランチ）は 0.2.6 スキーマと以下の点で異なります:
 

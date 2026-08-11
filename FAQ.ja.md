@@ -31,7 +31,7 @@ Maplat についてよくある質問。
 0.12.2 未満の過去のバージョンは "Maplat Limited License 1.1"（制限ライセンス）
 で公開されていました。0.12.2 以降は Apache License 2.0 へ復帰しています。
 npmjs.com では過去バージョンの制限ライセンス表記が残存しますが、これは npm の
-仕様です（C.3・[known-discrepancies](../blob/master/FOSS4G_PREPARE/doc-architecture/known-discrepancies.md) 参照）。
+仕様です。
 
 ## 古地図を自作のアプリに組み込めますか?
 
@@ -42,8 +42,7 @@ Quick Start を参照してください。
 
 ## 広島のデモが 404 です
 
-`s.maplat.jp/r/hiroshimamap/` のデモは既知の問題です
-（[known-discrepancies E.1](../blob/master/FOSS4G_PREPARE/doc-architecture/known-discrepancies.md)）。
+`s.maplat.jp/r/hiroshimamap/` のデモは既知の問題です。
 FOSS4G 2026 会期までに解消予定です。会期中は Code for History ブースにて
 最新のデモをご案内します。
 

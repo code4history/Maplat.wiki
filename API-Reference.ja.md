@@ -111,7 +111,7 @@ onUnmount: this.app.remove();
 
 参照:
 - [`docs/api/`](../blob/master/docs/api/) — 正本の API シグネチャ
-- [README §API Documentation](../blob/master/README.md#api-documentation) —
+- [README §API リファレンス](../blob/master/README.ja.md#api-リファレンス) —
   概要とクイックリファレンス
 
 ---
