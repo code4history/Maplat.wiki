@@ -94,20 +94,24 @@ A sub-directory is fine. Every path the viewer uses is relative to the page, so
 
 ### A4. Change behaviour without re-exporting
 
-The generated `index.html` copies **any query parameter** into the option object
-before it starts the viewer. So you can change behaviour by URL alone:
+Before it starts the viewer, the generated `index.html` reads **only these three**
+query parameters and copies them into the option object. So you can change these
+by URL alone:
 
-| Query | Effect |
-|---|---|
-| `?lang=en` | Force the English UI (otherwise detected from the browser) |
-| `?overlay=true` | Show the historical map as an overlay on the modern map |
-| `?appid=hoge` | Load `apps/hoge.json` instead of the exported app definition — useful only if you place more than one definition under `apps/` |
+| Query | Effect | Accepted values |
+|---|---|---|
+| `?lang=en` | Force the English UI (otherwise detected from the browser) | A language code such as `ja`, `en` or `zh-TW` |
+| `?overlay=true` | Show the historical map as an overlay on the modern map (`false` turns it off) | `true` or `false`; read only when the app contains a modern base map |
+| `?appid=hoge` | Load `apps/hoge.json` instead of the exported app definition — useful only if you place more than one definition under `apps/` | Letters, digits, `_` and `-`, 1 to 256 characters |
 
-Values `true` and `false` become booleans; everything else is passed through as
-a string. **There is no fixed list of accepted keys** — any property of the
-option object works this way. See
-[API-Reference § MaplatAppOption Categories](API-Reference#maplatappoption-categories)
-for what those properties are.
+Any other parameter, and any value of the wrong form, is ignored and the app starts
+with the exported settings. If a parameter appears more than once, the first one
+wins. Anything after `#` (the `#!` part described in [A5](#a5-shareable-urls)) is
+not read this way.
+
+> Apps exported with MaplatEditor 1.1.0 or earlier still copy every query
+> parameter into the option object. Export them again with 1.2.0 or later and
+> replace the old files.
 
 > **This is a property of the generated page, not of the library.** `@maplat/ui`
 > never reads the URL query by itself. If you build your own page (Route B), you
